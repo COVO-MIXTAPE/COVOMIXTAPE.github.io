@@ -106,8 +106,8 @@ body.police-mode .bg-overlay {
     top: 0; left: 0; width: 100%; height: 100%;
     
     /* Sfondo semitrasparente che lascia vedere le luci sotto */
-    background: rgba(0, 0, 0, 0.8); 
-    backdrop-filter: blur(10px); /* Effetto vetro smerigliato */
+    background: rgba(0, 0, 0, 0.6); 
+    backdrop-filter: blur(5px); /* Effetto vetro smerigliato */
     -webkit-backdrop-filter: blur(10px); /* Per Safari/iPhone */
     
     display: flex;

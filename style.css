@@ -41,7 +41,7 @@ body::before {
 /* --- NUOVA REGOLA FONDAMENTALE --- */
 /* Quando il player è aperto, nascondi l'immagine di sfondo */
 body.player-open::before {
-    opacity: 0;
+    opacity: 1;
 }
 /* -------------------------------- */
 

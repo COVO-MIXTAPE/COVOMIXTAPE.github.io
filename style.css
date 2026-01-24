@@ -63,7 +63,7 @@ body.player-open::before {
 }
 
 body.police-mode .bg-overlay {
-    animation: siren 1.2s infinite;
+    animation: siren 1.3s infinite;
 }
 
 /* CONTENITORE LISTA */

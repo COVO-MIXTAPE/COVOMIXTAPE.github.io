@@ -209,3 +209,15 @@ body.police-mode .bg-overlay {
 #mini-artist { font-size: 0.8rem; color: #ccc; font-family: sans-serif; margin: 2px 0 0 0; }
 #mini-play-btn { background: none; border: none; color: var(--neon-green); font-size: 1.8rem; cursor: pointer; padding: 10px; }
 .truncate { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* --- TRUCCO DI MAGIA --- */
+/* Quando il player è aperto, nascondi SOLO la lista delle canzoni (il testo verde) */
+body.player-open .container {
+    opacity: 0;
+    transition: opacity 0.3s ease; /* Sparisce dolcemente */
+}
+
+/* IMPORTANTE: Assicurati che l'immagine di sfondo RIMANGA visibile */
+/* (Se avevi messo opacity: 0 qui nel passaggio precedente, cambialo in 1) */
+body.player-open::before {
+    opacity: 1 !important; 
+}

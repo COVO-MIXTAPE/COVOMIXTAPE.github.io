@@ -17,12 +17,11 @@ const tracks = [
 // --- VARIABILI DI STATO ---
 let currentTrackIndex = 0;
 let isPlaying = false;
-let audio = new Audio(); // L'oggetto che riproduce i suoni
+let audio = new Audio();
 let isShuffle = false;
 
 // --- SELEZIONE ELEMENTI HTML (DOM) ---
 const tracklistEl = document.getElementById('tracklist');
-// Player Grande
 const playerPopup = document.getElementById('player-popup');
 const playBtn = document.getElementById('play-btn');
 const titleEl = document.getElementById('current-title');
@@ -30,7 +29,6 @@ const artistEl = document.getElementById('current-artist');
 const seekSlider = document.getElementById('seek-slider');
 const currentTimeEl = document.getElementById('current-time');
 const durationEl = document.getElementById('duration');
-// Mini Player
 const miniPlayer = document.getElementById('mini-player');
 const miniTitle = document.getElementById('mini-title');
 const miniArtist = document.getElementById('mini-artist');
@@ -45,33 +43,36 @@ const miniInfoArea = document.getElementById('mini-info-area');
 tracks.forEach((track, index) => {
     const li = document.createElement('li');
     li.innerText = track.title;
-    // Quando clicchi su una traccia, apri il player
     li.addEventListener('click', () => openPlayer(index));
     tracklistEl.appendChild(li);
 });
 
-// 2. APRE IL PLAYER GRANDE
+// 2. APRE IL PLAYER GRANDE (AGGIORNATA)
 function openPlayer(index) {
-    miniPlayer.classList.add('hidden'); // Nasconde sempre il mini player
+    miniPlayer.classList.add('hidden'); 
 
-    // Se clicco la stessa traccia che sta già suonando...
+    // AGGIUNTA: Segnala al body che il player è aperto
+    document.body.classList.add('player-open');
+
     if (currentTrackIndex === index && audio.src) {
-        playerPopup.classList.remove('hidden'); // ...apro solo il popup
-        if (audio.paused) playAudio(); // Se era in pausa, riparte
+        playerPopup.classList.remove('hidden');
+        if (audio.paused) playAudio(); 
         return;
     }
 
-    // Altrimenti, carico la nuova traccia
     currentTrackIndex = index;
     loadTrack(currentTrackIndex);
     playerPopup.classList.remove('hidden');
     playAudio();
 }
 
-// 3. CHIUDE IL PLAYER GRANDE (e mostra il mini)
+// 3. CHIUDE IL PLAYER GRANDE (AGGIORNATA)
 function closeFullPlayer() {
     playerPopup.classList.add('hidden');
-    // Mostra il mini player solo se c'è una canzone caricata
+    
+    // AGGIUNTA: Rimuove la segnalazione dal body
+    document.body.classList.remove('player-open');
+
     if (audio.src) {
         miniPlayer.classList.remove('hidden');
     }
@@ -82,16 +83,12 @@ function loadTrack(index) {
     const track = tracks[index];
     audio.src = track.src;
     
-    // Aggiorna testi Player Grande
     titleEl.innerText = track.title;
     artistEl.innerText = track.artist;
-    
-    // Aggiorna testi Mini Player
     miniTitle.innerText = track.title;
     miniArtist.innerText = track.artist;
     
     // --- GESTIONE EFFETTO POLIZIA ---
-    // Se il titolo contiene "MADAMA", attiva la classe sul body
     if (track.title.includes("MADAMA")) {
         document.body.classList.add('police-mode');
     } else {
@@ -99,23 +96,20 @@ function loadTrack(index) {
     }
     // --------------------------------
     
-    // Aggiorna info schermata di blocco telefono
     updateMediaSession(track);
 }
 
 // 5. PLAY & PAUSA
 function playAudio() {
     const playPromise = audio.play();
-    // Gestione sicura per evitare errori nei browser moderni
     if (playPromise !== undefined) {
         playPromise.then(_ => {
             isPlaying = true;
-            // Aggiorna entrambe le icone
             playBtn.innerHTML = '<i class="fas fa-pause"></i>';
             miniPlayBtn.innerHTML = '<i class="fas fa-pause"></i>';
         })
         .catch(error => {
-            console.log("Autoplay bloccato dal browser.");
+            console.log("Autoplay bloccato.");
             isPlaying = false;
             playBtn.innerHTML = '<i class="fas fa-play"></i>';
             miniPlayBtn.innerHTML = '<i class="fas fa-play"></i>';
@@ -150,8 +144,6 @@ function prevTrack() {
 // ==================================================
 // EVENT LISTENERS (COMANDI)
 // ==================================================
-
-// Comandi Player Grande
 playBtn.addEventListener('click', () => isPlaying ? pauseAudio() : playAudio());
 document.getElementById('next-btn').addEventListener('click', nextTrack);
 document.getElementById('prev-btn').addEventListener('click', prevTrack);
@@ -161,30 +153,27 @@ document.getElementById('shuffle-btn').addEventListener('click', function() {
     this.style.color = isShuffle ? 'white' : 'var(--neon-green)';
 });
 
-// Comandi Mini Player
 miniPlayBtn.addEventListener('click', (e) => {
-    e.stopPropagation(); // Evita che il click sul bottone apra anche il player grande
+    e.stopPropagation(); 
     isPlaying ? pauseAudio() : playAudio();
 });
 miniInfoArea.addEventListener('click', () => {
-    // Cliccando sulla barra del mini player, si riapre quello grande
     miniPlayer.classList.add('hidden');
+    // Quando riapro dal mini player, devo rimettere la classe al body
+    document.body.classList.add('player-open');
     playerPopup.classList.remove('hidden');
 });
 
-// Autoplay: Quando finisce la canzone, passa alla prossima
 audio.addEventListener('ended', nextTrack);
 
 // ==================================================
-// GESTIONE TIMELINE (BARRA AVANZAMENTO)
+// GESTIONE TIMELINE
 // ==================================================
 audio.addEventListener('timeupdate', () => {
     if(audio.duration) {
-        // Calcola percentuale
         const progress = (audio.currentTime / audio.duration) * 100;
         seekSlider.value = progress;
         
-        // Formatta i minuti:secondi
         let mins = Math.floor(audio.currentTime / 60);
         let secs = Math.floor(audio.currentTime % 60);
         if(secs < 10) secs = "0" + secs;
@@ -197,13 +186,12 @@ audio.addEventListener('timeupdate', () => {
     }
 });
 
-// Permette di trascinare la barra per cambiare punto della canzone
 seekSlider.addEventListener('input', () => {
     audio.currentTime = (audio.duration / 100) * seekSlider.value;
 });
 
 // ==================================================
-// INTEGRAZIONE MOBILE (LOCKSCREEN)
+// INTEGRAZIONE MOBILE
 // ==================================================
 function updateMediaSession(track) {
     if ('mediaSession' in navigator) {

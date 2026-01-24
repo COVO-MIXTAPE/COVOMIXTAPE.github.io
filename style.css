@@ -112,8 +112,8 @@ body.police-mode .bg-overlay {
     top: 0; left: 0; width: 100%; height: 100%;
     
     /* Sfondo leggermente più scuro ora che l'immagine dietro sparisce */
-    background: rgba(0, 0, 0, 0.85); 
-    backdrop-filter: blur(10px);
+    background: rgba(0, 0, 0, 0.5); 
+    backdrop-filter: blur(5px);
     -webkit-backdrop-filter: blur(10px);
     
     display: flex;

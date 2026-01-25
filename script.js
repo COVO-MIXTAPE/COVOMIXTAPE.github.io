@@ -348,9 +348,9 @@ function createParticle(container) {
         let newLeft = currentLeft + velocityX;
 
         // Collision Detection targets
-        const titleEl = document.getElementById('current-title');
+        // const titleEl = document.getElementById('current-title'); // CHANGED: Ignore Title
         const coverEl = document.querySelector('.cover-art');
-        const obstacles = [titleEl, coverEl];
+        const obstacles = [coverEl]; // Only Cover Art
 
         obstacles.forEach(obs => {
             if (!obs) return;

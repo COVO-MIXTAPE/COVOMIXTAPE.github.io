@@ -13,8 +13,7 @@
     <div class="bg-overlay"></div>
 
     <div class="container">
-        <ul class="tracklist" id="tracklist">
-            </ul>
+        <ul class="tracklist" id="tracklist"></ul>
         
         <div class="footer-note">
             PARENTAL ADVISORY EXPLICIT CONTENT
@@ -27,6 +26,11 @@
             
             <h2 id="current-title" class="neon-text">Titolo Traccia</h2>
             <h3 id="current-artist" class="artist-text">Artisti...</h3>
+
+            <p id="play-counter" style="color: #bbb; font-family: sans-serif; margin-top: -10px; margin-bottom: 20px; font-size: 0.9rem;">
+                <i class="fas fa-fire" style="color: orange;"></i> 
+                <span id="count-display">...</span> Streams
+            </p>
 
             <div class="cover-art">
                 <img src="images/cover.jpg" alt="Covo Mixtape Cover" id="album-cover">
@@ -41,11 +45,8 @@
             <div class="controls">
                 <button id="shuffle-btn"><i class="fas fa-random"></i></button>
                 <button id="prev-btn"><i class="fas fa-step-backward"></i></button>
-                
                 <button id="play-btn" class="main-play"><i class="fas fa-play"></i></button>
-                
                 <button id="next-btn"><i class="fas fa-step-forward"></i></button>
-                
                 <button id="share-btn"><i class="fas fa-share-alt"></i></button>
             </div>
         </div>
@@ -59,6 +60,6 @@
         <button id="mini-play-btn"><i class="fas fa-pause"></i></button>
     </div>
 
-    <script src="script.js"></script>
+    <script type="module" src="script.js"></script>
 </body>
 </html>

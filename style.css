@@ -52,6 +52,20 @@ body.police-mode .bg-overlay {
     animation: siren 0.8s infinite;
 }
 
+/* --- GESTIONE VISIBILITÀ QUANDO IL PLAYER È APERTO --- */
+
+/* Quando il player è aperto, NASCONDIAMO FISICAMENTE la lista */
+/* Questo pulisce lo sfondo del player dalle scritte sotto */
+body.player-open .container {
+    display: none; 
+}
+
+/* ...ma assicuriamoci che lo sfondo immagine rimanga visibile */
+body.player-open::before {
+    opacity: 1 !important;
+}
+
+
 /* CONTENITORE LISTA */
 .container {
     position: relative;
@@ -98,13 +112,16 @@ body.police-mode .bg-overlay {
     color: white;
 }
 
-/* --- PLAYER POPUP --- */
+/* --- PLAYER POPUP (MODIFICATO) --- */
 .player-popup {
     position: fixed;
     top: 0; left: 0; width: 100%; height: 100%;
-    background: rgba(0, 0, 0, 0.4); 
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
+    
+    /* MODIFICA QUI: Sfondo più chiaro (0.2) e meno sfocato (10px) */
+    background: rgba(0, 0, 0, 0.2); /* Era 0.4 -> Più luminoso */
+    backdrop-filter: blur(10px);    /* Era 20px -> Meno sfocato */
+    -webkit-backdrop-filter: blur(10px);
+    
     display: flex;
     flex-direction: column;
     justify-content: center;

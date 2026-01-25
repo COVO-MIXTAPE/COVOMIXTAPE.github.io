@@ -1,3 +1,23 @@
+// --- IMPORT LIBRERIE FIREBASE ---
+import { initializeApp } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-app.js";
+import { getDatabase, ref, onValue, runTransaction } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-database.js";
+
+// --- TUA CONFIGURAZIONE FIREBASE ---
+const firebaseConfig = {
+  apiKey: "AIzaSyDUvL7Oe2Z-Bd87t_L7fZE-cqVxIyvVrUI",
+  authDomain: "covostats-69eba.firebaseapp.com",
+  databaseURL: "https://covostats-69eba-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "covostats-69eba",
+  storageBucket: "covostats-69eba.firebasestorage.app",
+  messagingSenderId: "695676738396",
+  appId: "1:695676738396:web:0e8a25aa1564e901ccbf99",
+  measurementId: "G-8VSVYHSEKW"
+};
+
+// Inizializza Firebase
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+
 // --- CONFIGURAZIONE TRACCE ---
 const tracks = [
     { title: "INTRO (ISTRUZIONI ALL'USO)", artist: "Dreza, Trav, JayPee", src: "audio/1.INTRO PODCAST.mp3", id: "t01" },
@@ -20,12 +40,13 @@ let isPlaying = false;
 let audio = new Audio();
 let isShuffle = false;
 
-// ELEMENTI DOM
+// DOM ELEMENTS
 const tracklistEl = document.getElementById('tracklist');
 const playerPopup = document.getElementById('player-popup');
 const playBtn = document.getElementById('play-btn');
 const titleEl = document.getElementById('current-title');
 const artistEl = document.getElementById('current-artist');
+const countDisplay = document.getElementById('count-display'); // Num nel player
 const seekSlider = document.getElementById('seek-slider');
 const currentTimeEl = document.getElementById('current-time');
 const durationEl = document.getElementById('duration');
@@ -34,34 +55,46 @@ const miniTitle = document.getElementById('mini-title');
 const miniArtist = document.getElementById('mini-artist');
 const miniPlayBtn = document.getElementById('mini-play-btn');
 const miniInfoArea = document.getElementById('mini-info-area');
-const shareBtn = document.getElementById('share-btn'); // Nuovo bottone
+const shareBtn = document.getElementById('share-btn');
 
-// 1. GENERA LA LISTA VISIVA
+// ==================================================
+// 1. GENERA LA LISTA (Style Originale + Contatore)
+// ==================================================
 tracks.forEach((track, index) => {
     const li = document.createElement('li');
+    
+    // Titolo Canzone
     li.innerText = track.title;
+
+    // Contatore piccolo accanto
+    const counterSpan = document.createElement('span');
+    counterSpan.className = 'stream-count'; 
+    counterSpan.innerHTML = ' <i class="fas fa-fire"></i> ...'; 
+
+    // ASCOLTA FIREBASE (Aggiorna lista live)
+    const countRef = ref(db, 'plays/' + track.id);
+    onValue(countRef, (snapshot) => {
+        const data = snapshot.val();
+        const num = data ? data : 0;
+        counterSpan.innerHTML = ` <i class="fas fa-fire"></i> ${num}`;
+    });
+
+    li.appendChild(counterSpan);
     li.addEventListener('click', () => openPlayer(index));
     tracklistEl.appendChild(li);
 });
 
-// 2. FUNZIONE "DEEP LINKING" (Parte all'avvio)
-// Controlla se nell'URL c'è ?track=t05 e fa partire quella canzone
+// 2. LOGICA "DEEP LINKING" (Apre link condivisi)
 window.addEventListener('load', () => {
     const urlParams = new URLSearchParams(window.location.search);
     const trackId = urlParams.get('track');
-
     if (trackId) {
         const foundIndex = tracks.findIndex(t => t.id === trackId);
-        if (foundIndex !== -1) {
-            // Trovato! Apri il player ma NON far partire l'audio in automatico 
-            // (i browser bloccano l'audio automatico appena apri un sito)
-            openPlayer(foundIndex, false); 
-        }
+        if (foundIndex !== -1) openPlayer(foundIndex, false);
     }
 });
 
-// 3. APERTURA PLAYER
-// Ho aggiunto un parametro "autoPlay" per gestire l'apertura da link
+// 3. GESTIONE PLAYER
 function openPlayer(index, autoPlay = true) {
     miniPlayer.classList.add('hidden'); 
     document.body.classList.add('player-open');
@@ -76,17 +109,13 @@ function openPlayer(index, autoPlay = true) {
     loadTrack(currentTrackIndex);
     playerPopup.classList.remove('hidden');
     
-    if (autoPlay) {
-        playAudio();
-    }
+    if (autoPlay) playAudio();
 }
 
 function closeFullPlayer() {
     playerPopup.classList.add('hidden');
     document.body.classList.remove('player-open');
-    if (audio.src) {
-        miniPlayer.classList.remove('hidden');
-    }
+    if (audio.src) miniPlayer.classList.remove('hidden');
 }
 
 function loadTrack(index) {
@@ -98,6 +127,17 @@ function loadTrack(index) {
     miniTitle.innerText = track.title;
     miniArtist.innerText = track.artist;
     
+    // ASCOLTA FIREBASE (Aggiorna Player Grande)
+    if(countDisplay) {
+        countDisplay.innerText = "..."; 
+        const countRef = ref(db, 'plays/' + track.id);
+        onValue(countRef, (snapshot) => {
+            const data = snapshot.val();
+            countDisplay.innerText = data ? data : 0;
+        });
+    }
+
+    // Modalità Polizia
     if (track.title.includes("MADAMA")) {
         document.body.classList.add('police-mode');
     } else {
@@ -114,6 +154,14 @@ function playAudio() {
             isPlaying = true;
             playBtn.innerHTML = '<i class="fas fa-pause"></i>';
             miniPlayBtn.innerHTML = '<i class="fas fa-pause"></i>';
+            
+            // AGGIORNA DATABASE (+1 Stream)
+            const trackId = tracks[currentTrackIndex].id;
+            const countRef = ref(db, 'plays/' + trackId);
+            runTransaction(countRef, (currentPlays) => {
+                return (currentPlays || 0) + 1;
+            });
+
         }).catch(error => {
             console.log("Autoplay blocked");
             isPlaying = false;
@@ -146,35 +194,21 @@ function prevTrack() {
     playAudio();
 }
 
-// --- NUOVA FUNZIONE CONDIVISIONE ---
+// CONDIVISIONE
 async function shareTrack() {
     const track = tracks[currentTrackIndex];
-    // Crea il link specifico: tuosito.com/?track=t01
     const shareUrl = window.location.origin + window.location.pathname + '?track=' + track.id;
-    
-    // Dati da condividere
-    const shareData = {
-        title: 'Covo Mixtape',
-        text: `Ascolta "${track.title}" su Covo Mixtape 💿`,
-        url: shareUrl
-    };
+    const shareData = { title: 'Covo Mixtape', text: `Ascolta "${track.title}" su Covo Mixtape 🔥`, url: shareUrl };
 
-    // Prova a usare la condivisione nativa del telefono
     if (navigator.share) {
-        try {
-            await navigator.share(shareData);
-            console.log('Condiviso con successo');
-        } catch (err) {
-            console.log('Errore condivisione:', err);
-        }
+        try { await navigator.share(shareData); } catch (err) {}
     } else {
-        // Fallback per PC: Copia negli appunti
         navigator.clipboard.writeText(shareUrl);
-        alert("Link copiato negli appunti! Incollalo su IG.");
+        alert("Link copiato negli appunti!");
     }
 }
 
-// EVENT LISTENERS
+// LISTENERS
 playBtn.addEventListener('click', () => isPlaying ? pauseAudio() : playAudio());
 document.getElementById('next-btn').addEventListener('click', nextTrack);
 document.getElementById('prev-btn').addEventListener('click', prevTrack);
@@ -183,9 +217,7 @@ document.getElementById('shuffle-btn').addEventListener('click', function() {
     isShuffle = !isShuffle;
     this.style.color = isShuffle ? 'white' : 'var(--neon-green)';
 });
-
-// Listener per il tasto share
-shareBtn.addEventListener('click', shareTrack);
+if(shareBtn) shareBtn.addEventListener('click', shareTrack);
 
 miniPlayBtn.addEventListener('click', (e) => {
     e.stopPropagation();

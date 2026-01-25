@@ -150,7 +150,8 @@ body.player-open::before {
 }
 
 .player-popup.hidden {
-    transform: translateY(100%);
+    transform: translateY(200%);
+    /* Spostato più lontano per evitare compenetrazione */
 }
 
 .popup-content {

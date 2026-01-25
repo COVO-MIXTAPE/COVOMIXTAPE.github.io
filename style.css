@@ -3,13 +3,15 @@
     --bg-dark: #0a0a0a;
 }
 
-/* BLOCCO ELASTICITÀ E SCROLL PAGINA */
+/* 1. BLOCCO ELASTICITÀ E SCROLL PAGINA */
+/* Questo è il blocco che mancava: permette lo scroll ma evita il rimbalzo bianco su iPhone */
 html, body {
     height: 100%;
     margin: 0;
     padding: 0;
-    overflow-x: hidden;
-    overscroll-behavior: none;
+    overflow-x: hidden; /* Solo orizzontale bloccato, verticale LIBERO */
+    overscroll-behavior-y: none; /* Blocca rimbalzo sopra/sotto */
+    -webkit-overflow-scrolling: touch; /* Scroll fluido su iOS */
 }
 
 body {
@@ -17,9 +19,10 @@ body {
     font-family: 'Permanent Marker', cursive;
     color: var(--neon-green);
     position: relative;
+    /* Rimuoviamo overflow: hidden da qui se c'era, per permettere lo scroll */
 }
 
-/* SFONDO */
+/* 2. SFONDO FISSO */
 body::before {
     content: "";
     position: fixed;
@@ -29,9 +32,10 @@ body::before {
     background-position: center;
     background-repeat: no-repeat;
     z-index: -2;
+    opacity: 1;
 }
 
-/* OVERLAY SCURO E POLIZIA */
+/* 3. OVERLAY E LUCI POLIZIA */
 .bg-overlay {
     position: fixed;
     top: 0; left: 0; width: 100%; height: 100%;
@@ -50,44 +54,53 @@ body.police-mode .bg-overlay {
     animation: siren 0.8s infinite;
 }
 
-/* Quando il player è aperto, nascondi la lista canzoni */
-body.player-open .container {
-    opacity: 0;
-    transition: opacity 0.3s ease;
-}
-/* Ma lascia visibile lo sfondo */
-body.player-open::before {
-    opacity: 1 !important; 
-}
-
 /* CONTENITORE LISTA */
 .container {
     position: relative;
+    min-height: 100vh; /* Assicura che copra tutto lo schermo */
     padding-top: 150px; 
     padding-left: 20px;
     padding-right: 20px;
-    padding-bottom: 100px;
+    padding-bottom: 120px; /* Spazio extra in fondo per lo scroll */
     text-align: center;
     z-index: 1;
-    transition: opacity 0.3s ease;
+    box-sizing: border-box;
 }
 
+/* LISTA CANZONI (STILE ORIGINALE CENTRATO) */
 .tracklist {
     list-style: none;
     padding: 0;
+    text-align: center;
 }
 
 .tracklist li {
-    font-size: 1.5rem;
-    margin: 15px 0;
+    font-size: 1.6rem; /* Grandi */
+    margin: 20px 0;
     cursor: pointer;
     text-shadow: 0 0 5px var(--neon-green);
     transition: transform 0.2s;
+    display: block; /* Blocchi unici centrati */
 }
 
 .tracklist li:hover {
     transform: scale(1.1);
     color: #fff;
+}
+
+/* NUMERINO FLOTTANTE ACCANTO AL TITOLO */
+.stream-count {
+    font-size: 0.7rem;
+    color: #666;
+    margin-left: 10px;
+    vertical-align: middle;
+    font-family: sans-serif;
+    opacity: 0.7;
+}
+
+li:hover .stream-count {
+    color: var(--neon-green);
+    opacity: 1;
 }
 
 .footer-note {
@@ -100,13 +113,13 @@ body.player-open::before {
     color: white;
 }
 
-/* --- PLAYER POPUP (EFFETTO VETRO) --- */
+/* --- PLAYER POPUP --- */
 .player-popup {
     position: fixed;
     top: 0; left: 0; width: 100%; height: 100%;
     
     background: rgba(0, 0, 0, 0.4); 
-    backdrop-filter: blur(20px); 
+    backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
     
     display: flex;
@@ -116,7 +129,6 @@ body.player-open::before {
     z-index: 100;
     transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
     overflow: hidden; 
-    overscroll-behavior: none;
 }
 
 .player-popup.hidden {
@@ -161,7 +173,6 @@ body.player-open::before {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    display: block;
 }
 
 .controls {

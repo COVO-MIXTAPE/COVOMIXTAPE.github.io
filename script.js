@@ -303,12 +303,30 @@ function startLeanParticles() {
     const container = document.getElementById('lean-particles');
     if (!container) return;
 
-    window.leanParticleInterval = setInterval(() => {
-        // Spawn multiple particles at once for "heavy rain" effect
-        for (let i = 0; i < 3; i++) {
-            createParticle(container);
-        }
-    }, 50); // Every 50ms
+    // Cup animation is 5 seconds total
+    // Pouring happens from 20% to 80% = 1s to 4s
+    const animationDuration = 5000; // 5 seconds
+    const pourStart = animationDuration * 0.20; // 1000ms (1s)
+    const pourEnd = animationDuration * 0.80;   // 4000ms (4s)
+    const pourDuration = pourEnd - pourStart;   // 3000ms (3s)
+
+    // Start spawning after pour begins
+    setTimeout(() => {
+        window.leanParticleInterval = setInterval(() => {
+            // Spawn multiple particles at once for "heavy rain" effect
+            for (let i = 0; i < 3; i++) {
+                createParticle(container);
+            }
+        }, 50); // Every 50ms during pour
+
+        // Stop spawning when pour ends
+        setTimeout(() => {
+            if (window.leanParticleInterval) {
+                clearInterval(window.leanParticleInterval);
+                window.leanParticleInterval = null;
+            }
+        }, pourDuration);
+    }, pourStart);
 }
 
 function createParticle(container) {
@@ -327,9 +345,10 @@ function createParticle(container) {
         startX = window.innerWidth / 2 + (Math.random() * 40 - 20); // Fallback
     }
 
-    // Cup is at top: -40px during pour, and cup body is 100px tall
-    // When tilted, the mouth is roughly at 50px from viewport top
-    const startY = 50; // Spawn from cup mouth height (raised to match tilted cup)
+    // Cup is at top: -40px during pour (cup container top)
+    // Cup body is 100px tall, when tilted at 100deg, the mouth/pour point is much higher
+    // Estimated pour point is around 20-30px from viewport top
+    const startY = 25; // Spawn from cup mouth (raised significantly)
 
     particle.style.left = startX + 'px';
     particle.style.top = startY + 'px';

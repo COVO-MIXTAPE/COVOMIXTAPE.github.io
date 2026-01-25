@@ -4,14 +4,14 @@ import { getDatabase, ref, onValue, runTransaction } from "https://www.gstatic.c
 
 // --- CONFIGURAZIONE ---
 const firebaseConfig = {
-  apiKey: "AIzaSyDUvL7Oe2Z-Bd87t_L7fZE-cqVxIyvVrUI",
-  authDomain: "covostats-69eba.firebaseapp.com",
-  databaseURL: "https://covostats-69eba-default-rtdb.europe-west1.firebasedatabase.app",
-  projectId: "covostats-69eba",
-  storageBucket: "covostats-69eba.firebasestorage.app",
-  messagingSenderId: "695676738396",
-  appId: "1:695676738396:web:0e8a25aa1564e901ccbf99",
-  measurementId: "G-8VSVYHSEKW"
+    apiKey: "AIzaSyDUvL7Oe2Z-Bd87t_L7fZE-cqVxIyvVrUI",
+    authDomain: "covostats-69eba.firebaseapp.com",
+    databaseURL: "https://covostats-69eba-default-rtdb.europe-west1.firebasedatabase.app",
+    projectId: "covostats-69eba",
+    storageBucket: "covostats-69eba.firebasestorage.app",
+    messagingSenderId: "695676738396",
+    appId: "1:695676738396:web:0e8a25aa1564e901ccbf99",
+    measurementId: "G-8VSVYHSEKW"
 };
 
 // Inizializza
@@ -39,7 +39,7 @@ let currentTrackIndex = 0;
 let isPlaying = false;
 let audio = new Audio();
 let isShuffle = false;
-let hasStreamCounted = false; // NUOVA VARIABILE DI CONTROLLO
+let hasStreamCounted = false; // Flag per i 30 secondi
 
 // DOM
 const tracklistEl = document.getElementById('tracklist');
@@ -47,7 +47,7 @@ const playerPopup = document.getElementById('player-popup');
 const playBtn = document.getElementById('play-btn');
 const titleEl = document.getElementById('current-title');
 const artistEl = document.getElementById('current-artist');
-const countDisplay = document.getElementById('count-display'); 
+const countDisplay = document.getElementById('count-display');
 const seekSlider = document.getElementById('seek-slider');
 const currentTimeEl = document.getElementById('current-time');
 const durationEl = document.getElementById('duration');
@@ -62,7 +62,7 @@ const closeBtn = document.getElementById('close-player');
 // 1. GENERA LISTA
 tracks.forEach((track, index) => {
     const li = document.createElement('li');
-    li.innerText = track.title; 
+    li.innerText = track.title;
     li.addEventListener('click', () => openPlayer(index));
     tracklistEl.appendChild(li);
 });
@@ -70,16 +70,16 @@ tracks.forEach((track, index) => {
 // 2. GESTIONE TASTO INDIETRO
 window.addEventListener('popstate', (event) => {
     if (!playerPopup.classList.contains('hidden')) {
-        closeFullPlayer(true); 
+        closeFullPlayer(true);
     }
 });
 
 // 3. APERTURA PLAYER
 function openPlayer(index, autoPlay = true) {
-    miniPlayer.classList.add('hidden'); 
-    
+    miniPlayer.classList.add('hidden');
+
     if (playerPopup.classList.contains('hidden')) {
-        history.pushState({playerOpen: true}, "", "");
+        history.pushState({ playerOpen: true }, "", "");
     }
 
     document.body.classList.add('player-open');
@@ -93,14 +93,15 @@ function openPlayer(index, autoPlay = true) {
     currentTrackIndex = index;
     loadTrack(currentTrackIndex);
     playerPopup.classList.remove('hidden');
-    
+
     if (autoPlay) playAudio();
 }
 
+// 4. CHIUSURA PLAYER
 function closeFullPlayer(fromHistory = false) {
     if (!fromHistory) {
         history.back();
-        return; 
+        return;
     }
     playerPopup.classList.add('hidden');
     document.body.classList.remove('player-open');
@@ -108,20 +109,19 @@ function closeFullPlayer(fromHistory = false) {
 }
 
 function loadTrack(index) {
-    // RESETTIAMO IL CONTATORE PER LA NUOVA TRACCIA
-    hasStreamCounted = false; 
+    hasStreamCounted = false; // Reset 30s counter
 
     const track = tracks[index];
     audio.src = track.src;
-    
+
     titleEl.innerText = track.title;
     artistEl.innerText = track.artist;
     miniTitle.innerText = track.title;
     miniArtist.innerText = track.artist;
-    
-    // Database Firebase (Lettura)
-    if(countDisplay) {
-        countDisplay.innerText = "..."; 
+
+    // Database Live (Lettura)
+    if (countDisplay) {
+        countDisplay.innerText = "...";
         const countRef = ref(db, 'plays/' + track.id);
         onValue(countRef, (snapshot) => {
             const data = snapshot.val();
@@ -135,7 +135,7 @@ function loadTrack(index) {
     } else {
         document.body.classList.remove('police-mode');
     }
-    
+
     updateMediaSession(track);
 }
 
@@ -146,10 +146,6 @@ function playAudio() {
             isPlaying = true;
             playBtn.innerHTML = '<i class="fas fa-pause"></i>';
             miniPlayBtn.innerHTML = '<i class="fas fa-pause"></i>';
-            
-            // NOTA: HO RIMOSSO IL CODICE DI FIREBASE DA QUI.
-            // ORA SI TROVA DENTRO 'timeupdate' (vedi sotto)
-
         }).catch(error => {
             console.log("Autoplay blocked");
             isPlaying = false;
@@ -167,7 +163,7 @@ function pauseAudio() {
 }
 
 function nextTrack() {
-    if(isShuffle) {
+    if (isShuffle) {
         currentTrackIndex = Math.floor(Math.random() * tracks.length);
     } else {
         currentTrackIndex = (currentTrackIndex + 1) % tracks.length;
@@ -189,7 +185,7 @@ async function shareTrack() {
     const shareData = { title: 'Covo Mixtape', text: `Ascolta "${track.title}" su Covo Mixtape 🔥`, url: shareUrl };
 
     if (navigator.share) {
-        try { await navigator.share(shareData); } catch (err) {}
+        try { await navigator.share(shareData); } catch (err) { }
     } else {
         navigator.clipboard.writeText(shareUrl);
         alert("Link copiato negli appunti!");
@@ -202,11 +198,11 @@ document.getElementById('next-btn').addEventListener('click', nextTrack);
 document.getElementById('prev-btn').addEventListener('click', prevTrack);
 closeBtn.addEventListener('click', () => closeFullPlayer(false));
 
-document.getElementById('shuffle-btn').addEventListener('click', function() {
+document.getElementById('shuffle-btn').addEventListener('click', function () {
     isShuffle = !isShuffle;
     this.style.color = isShuffle ? 'white' : 'var(--neon-green)';
 });
-if(shareBtn) shareBtn.addEventListener('click', shareTrack);
+if (shareBtn) shareBtn.addEventListener('click', shareTrack);
 
 miniPlayBtn.addEventListener('click', (e) => {
     e.stopPropagation();
@@ -215,7 +211,7 @@ miniPlayBtn.addEventListener('click', (e) => {
 miniInfoArea.addEventListener('click', () => {
     miniPlayer.classList.add('hidden');
     if (playerPopup.classList.contains('hidden')) {
-        history.pushState({playerOpen: true}, "", "");
+        history.pushState({ playerOpen: true }, "", "");
     }
     document.body.classList.add('player-open');
     playerPopup.classList.remove('hidden');
@@ -223,39 +219,36 @@ miniInfoArea.addEventListener('click', () => {
 
 audio.addEventListener('ended', nextTrack);
 
-// --- AGGIORNAMENTO TEMPO E CONTEGGIO STREAM ---
+// --- LOGICA 30 SECONDI ---
 audio.addEventListener('timeupdate', () => {
-    
-    // 1. LOGICA CONTEGGIO 30 SECONDI
-    // Se la canzone ha superato i 30 secondi E non l'abbiamo ancora contata:
+
+    // Se siamo oltre i 30 secondi e non abbiamo ancora contato
     if (audio.currentTime > 30 && !hasStreamCounted) {
-        hasStreamCounted = true; // Blocca ulteriori conteggi per questa sessione
-        
-        // Esegui la transazione su Firebase
+        hasStreamCounted = true; // Blocca doppio conteggio
+
         const trackId = tracks[currentTrackIndex].id;
         const countRef = ref(db, 'plays/' + trackId);
         runTransaction(countRef, (currentPlays) => {
             return (currentPlays || 0) + 1;
         });
-        console.log("Stream registrato (+30s)");
+        console.log("Stream +1 su Firebase");
     }
 
-    // 2. GESTIONE PROGRESS BAR (Standard)
-    if(audio.duration) {
+    // Progress Bar
+    if (audio.duration) {
         const progress = (audio.currentTime / audio.duration) * 100;
         seekSlider.value = progress;
-        
+
         let mins = Math.floor(audio.currentTime / 60);
         let secs = Math.floor(audio.currentTime % 60);
-        if(secs < 10) secs = "0" + secs;
+        if (secs < 10) secs = "0" + secs;
         currentTimeEl.innerText = `${mins}:${secs}`;
-        
+
         let dMins = Math.floor(audio.duration / 60);
         let dSecs = Math.floor(audio.duration % 60);
-        if(dSecs < 10) dSecs = "0" + dSecs;
+        if (dSecs < 10) dSecs = "0" + dSecs;
         durationEl.innerText = `${dMins}:${dSecs}`;
     }
-    
 });
 
 seekSlider.addEventListener('input', () => {

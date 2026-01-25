@@ -332,9 +332,10 @@ body.player-open::before {
     pointer-events: none;
     z-index: 1000;
     /* High z-index to overlay title and art */
-    /* overflow: hidden;  <-- REMOVED to allow cup to be seen above */
-    /* Removed background darkening as requested */
+    background: transparent !important;
+    /* FORCE TRANSPARENCY */
 }
+
 
 .lean-overlay.hidden {
     display: none;
@@ -445,6 +446,8 @@ body.player-open::before {
     /* Move up to clear titles */
     background: rgba(0, 0, 0, 0.8) !important;
     /* Slightly darker */
+    z-index: 2000 !important;
+    /* Ensure clickable over Animation */
 }
 
 

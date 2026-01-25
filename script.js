@@ -2,7 +2,7 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-app.js";
 import { getDatabase, ref, onValue, runTransaction } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-database.js";
 
-// --- LA TUA CONFIGURAZIONE (Recuperata dalla chat) ---
+// --- LA TUA CONFIGURAZIONE (Aggiornata con le tue chiavi) ---
 const firebaseConfig = {
   apiKey: "AIzaSyDUvL7Oe2Z-Bd87t_L7fZE-cqVxIyvVrUI",
   authDomain: "covostats-69eba.firebaseapp.com",
@@ -57,20 +57,19 @@ const miniPlayBtn = document.getElementById('mini-play-btn');
 const miniInfoArea = document.getElementById('mini-info-area');
 const shareBtn = document.getElementById('share-btn');
 
-// 1. GENERA LISTA (Stile Semplice + Contatori)
+// 1. GENERA LISTA CON FIREBASE (Mantenendo stile centrato)
 tracks.forEach((track, index) => {
     const li = document.createElement('li');
     
-    // Inseriamo titolo e span contatore vuoto
+    // Scriviamo HTML diretto per non rompere il layout
     li.innerHTML = `${track.title} <span class="stream-count" id="count-${track.id}"><i class="fas fa-fire"></i> ...</span>`;
 
-    // COLLEGAMENTO LIVE FIREBASE PER LISTA
+    // DATABASE LIVE: Aggiorna solo il numerino
     const countRef = ref(db, 'plays/' + track.id);
     onValue(countRef, (snapshot) => {
         const data = snapshot.val();
         const num = data ? data : 0;
         
-        // Cerca lo span dentro questo li e aggiorna
         const span = li.querySelector(`#count-${track.id}`);
         if (span) {
             span.innerHTML = `<i class="fas fa-fire"></i> ${num}`;
@@ -81,7 +80,7 @@ tracks.forEach((track, index) => {
     tracklistEl.appendChild(li);
 });
 
-// 2. DEEP LINKING (Share Link)
+// 2. DEEP LINKING
 window.addEventListener('load', () => {
     const urlParams = new URLSearchParams(window.location.search);
     const trackId = urlParams.get('track');
@@ -152,7 +151,7 @@ function playAudio() {
             playBtn.innerHTML = '<i class="fas fa-pause"></i>';
             miniPlayBtn.innerHTML = '<i class="fas fa-pause"></i>';
             
-            // Incrementa Stream
+            // Incrementa Stream nel Database
             const trackId = tracks[currentTrackIndex].id;
             const countRef = ref(db, 'plays/' + trackId);
             runTransaction(countRef, (currentPlays) => {

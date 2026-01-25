@@ -318,4 +318,105 @@ body.player-open::before {
     overflow: hidden;
     text-overflow: ellipsis;
 
+}/* --- LEAN ANIMATION (DOUBLE CUP) --- */
+.lean-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 10;
+    pointer-events: none;
+    border-radius: 10px;
+    /* Match cover art radius */
+}
+
+.lean-overlay.hidden {
+    display: none;
+}
+
+.cup-stack {
+    position: relative;
+    width: 60px;
+    height: 90px;
+    transform: rotate(15deg);
+}
+
+.cup {
+    position: absolute;
+    bottom: 0;
+    width: 60px;
+    height: 80px;
+    border: 3px solid #eee;
+    background: rgba(255, 255, 255, 0.85);
+    /* Styrofoam white */
+    border-radius: 5px 5px 25px 25px;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+    overflow: hidden;
+}
+
+/* Double Cup Effect */
+.cup-bottom {
+    bottom: -5px;
+    left: -2px;
+    z-index: 1;
+}
+
+.cup-top {
+    bottom: 0;
+    z-index: 2;
+}
+
+.liquid {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 0%;
+    background: #a020f0;
+    /* Purple Lean Color */
+    box-shadow: 0 0 15px #a020f0;
+    opacity: 0.9;
+    animation: pour-lean 4s infinite ease-in-out;
+}
+
+/* Bubbles inside liquid (optional simple detail) */
+.liquid::after {
+    content: "";
+    position: absolute;
+    top: -5px;
+    left: 10%;
+    width: 80%;
+    height: 10px;
+    background: #bf55ff;
+    border-radius: 50%;
+    opacity: 0.5;
+}
+
+@keyframes pour-lean {
+    0% {
+        height: 0%;
+    }
+
+    40% {
+        height: 80%;
+    }
+
+    60% {
+        height: 75%;
+        /* Settle */
+    }
+
+    90% {
+        height: 10%;
+        /* Drink */
+    }
+
+    100% {
+        height: 0%;
+    }
 }

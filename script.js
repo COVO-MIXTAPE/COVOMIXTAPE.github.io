@@ -136,6 +136,14 @@ function loadTrack(index) {
         document.body.classList.remove('police-mode');
     }
 
+    // Modalità Lean
+    const leanOverlay = document.getElementById('lean-overlay');
+    if (track.title.includes("LEAN")) { // Cerca "LEAN" nel titolo
+        if (leanOverlay) leanOverlay.classList.remove('hidden');
+    } else {
+        if (leanOverlay) leanOverlay.classList.add('hidden');
+    }
+
     updateMediaSession(track);
 }
 

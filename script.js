@@ -347,8 +347,8 @@ function createParticle(container) {
 
     // Cup is at top: -40px during pour (cup container top)
     // Cup body is 100px tall, when tilted at 100deg, the mouth/pour point is much higher
-    // Estimated pour point is around 20-30px from viewport top
-    const startY = 25; // Spawn from cup mouth (raised significantly)
+    // Estimated pour point is around 10px from viewport top
+    const startY = 10; // Spawn from cup mouth (raised very high)
 
     particle.style.left = startX + 'px';
     particle.style.top = startY + 'px';

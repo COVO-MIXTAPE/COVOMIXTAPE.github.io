@@ -144,6 +144,14 @@ function loadTrack(index) {
         if (leanOverlay) leanOverlay.classList.add('hidden');
     }
 
+    // Modalità Wii Party
+    const wiiOverlay = document.getElementById('wii-overlay');
+    if (track.title.includes("WII")) {
+        if (wiiOverlay) wiiOverlay.classList.remove('hidden');
+    } else {
+        if (wiiOverlay) wiiOverlay.classList.add('hidden');
+    }
+
     updateMediaSession(track);
 }
 

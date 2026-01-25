@@ -40,16 +40,6 @@
 
             <div class="cover-art">
                 <img src="images/cover.jpg" alt="Covo Mixtape Cover" id="album-cover">
-                <!-- LEAN ANIMATION -->
-                <div id="lean-overlay" class="lean-overlay hidden">
-                    <div class="cup-stack">
-                        <div class="cup cup-bottom"></div>
-                        <div class="cup cup-top">
-                            <div class="liquid"></div>
-                        </div>
-                        <div class="drip"></div>
-                    </div>
-                </div>
                 <!-- WII PARTY ANIMATION -->
                 <div id="wii-overlay" class="wii-overlay hidden">
                     <div class="mii-container">
@@ -64,20 +54,58 @@
                 </div>
             </div>
 
-            <div class="timeline-container">
-                <span id="current-time">0:00</span>
-                <input type="range" id="seek-slider" max="100" value="0">
-                <span id="duration">0:00</span>
+            <!-- LEAN ANIMATION (Moved out of cover-art) -->
+            <div id="lean-overlay" class="lean-overlay hidden">
+                <div class="cup-container-top">
+                    <!-- Opaque white cup -->
+                    <div class="cup-body"></div>
+                </div>
+                <!-- Slime Drops -->
+                <div class="slime-drops-container">
+                    <div class="slime-drop d1"></div>
+                    <div class="slime-drop d2"></div>
+                    <div class="slime-drop d3"></div>
+                    <div class="slime-drop d4"></div>
+                </div>
             </div>
 
-            <div class="controls">
-                <button id="shuffle-btn"><i class="fas fa-random"></i></button>
-                <button id="prev-btn"><i class="fas fa-step-backward"></i></button>
-                <button id="play-btn" class="main-play"><i class="fas fa-play"></i></button>
-                <button id="next-btn"><i class="fas fa-step-forward"></i></button>
-                <button id="share-btn"><i class="fas fa-share-alt"></i></button>
+            <!-- SVG Filter for Slime Effect -->
+            <svg style="visibility: hidden; position: absolute;" width="0" height="0">
+                <filter id="goo">
+                    <feGaussianBlur in="SourceGraphic" stdDeviation="10" result="blur" />
+                    <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -9"
+                        result="goo" />
+                    <feComposite in="SourceGraphic" in2="goo" operator="atop" />
+                </filter>
+            </svg>
+            <!-- WII PARTY ANIMATION -->
+            <div id="wii-overlay" class="wii-overlay hidden">
+                <div class="mii-container">
+                    <div class="dice dice-1">
+                        <div class="dot dot-center"></div>
+                    </div>
+                    <div class="dice dice-2">
+                        <div class="dot dot-1"></div>
+                        <div class="dot dot-2"></div>
+                    </div>
+                </div>
             </div>
         </div>
+
+        <div class="timeline-container">
+            <span id="current-time">0:00</span>
+            <input type="range" id="seek-slider" max="100" value="0">
+            <span id="duration">0:00</span>
+        </div>
+
+        <div class="controls">
+            <button id="shuffle-btn"><i class="fas fa-random"></i></button>
+            <button id="prev-btn"><i class="fas fa-step-backward"></i></button>
+            <button id="play-btn" class="main-play"><i class="fas fa-play"></i></button>
+            <button id="next-btn"><i class="fas fa-step-forward"></i></button>
+            <button id="share-btn"><i class="fas fa-share-alt"></i></button>
+        </div>
+    </div>
     </div>
 
     <div id="mini-player" class="mini-player hidden">

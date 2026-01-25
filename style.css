@@ -320,312 +320,171 @@ body.player-open::before {
 
 }
 
-/* --- LEAN ANIMATION (DOUBLE CUP) --- */
+/* --- LEAN ANIMATION (SLIME/GOOEY) --- */
+
+/* Parent overlay must be on top of everything */
 .lean-overlay {
     position: absolute;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background: rgba(0, 0, 0, 0.6);
-    z-index: 10;
     pointer-events: none;
-    border-radius: 10px;
-    /* Match cover art radius */
+    z-index: 1000;
+    /* High z-index to overlay title and art */
+    overflow: hidden;
+    /* Removed background darkening as requested */
 }
 
 .lean-overlay.hidden {
     display: none;
 }
 
-.cup-stack {
+/* --- OPAQUE WHITE CUP (High Position) --- */
+.cup-container-top {
+    position: absolute;
+    top: -40px;
+    /* Start high up */
+    left: 50%;
+    transform: translateX(-50%) rotate(0deg);
+    animation: pour-cup-rotate 5s infinite;
+    z-index: 1002;
+    transform-origin: top center;
+}
+
+.cup-body {
+    width: 70px;
+    height: 100px;
+    background: #FFFFFF;
+    /* Opaque white */
+    border: 1px solid #ddd;
+    border-radius: 5px 5px 30px 30px;
+    box-shadow: -5px 5px 15px rgba(0, 0, 0, 0.3);
     position: relative;
-    width: 60px;
-    height: 90px;
-    transform: rotate(15deg);
+    /* No liquid inside visible to user */
 }
 
-.cup {
-    position: absolute;
-    bottom: 0;
-    width: 60px;
-    height: 80px;
-    border: 3px solid #eee;
-    background: rgba(255, 255, 255, 0.85);
-    /* Styrofoam white */
-    border-radius: 5px 5px 25px 25px;
-    box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
-    overflow: hidden;
-}
-
-/* Double Cup Effect */
-.cup-bottom {
-    bottom: -5px;
-    left: -2px;
-    z-index: 1;
-}
-
-.cup-top {
-    bottom: 0;
-    z-index: 2;
-}
-
-.liquid {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    height: 0%;
-    background: #a020f0;
-    /* Purple Lean Color */
-    box-shadow: 0 0 15px #a020f0;
-    opacity: 0.9;
-    animation: pour-lean 4s infinite ease-in-out;
-}
-
-/* Bubbles inside liquid (optional simple detail) */
-.liquid::after {
+/* Double cup detailing */
+.cup-body::after {
     content: "";
     position: absolute;
-    top: -5px;
-    left: 10%;
-    width: 80%;
-    height: 10px;
-    background: #bf55ff;
-    border-radius: 50%;
-    opacity: 0.5;
+    bottom: -5px;
+    left: -2px;
+    width: 74px;
+    height: 30px;
+    background: #f0f0f0;
+    border-radius: 5px 5px 35px 35px;
+    z-index: -1;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
 }
 
-@keyframes pour-lean {
-    0% {
-        height: 0%;
+@keyframes pour-cup-rotate {
+
+    0%,
+    100% {
+        transform: translateX(-50%) rotate(0deg);
+        top: -100px;
+        /* Hide */
     }
 
-    40% {
-        height: 80%;
+    10% {
+        top: 20px;
+        /* Appear */
+        transform: translateX(-50%) rotate(0deg);
     }
 
-    60% {
-        height: 75%;
-        /* Settle */
+    20% {
+        transform: translateX(-50%) rotate(100deg);
+        /* Pour */
+    }
+
+    80% {
+        transform: translateX(-50%) rotate(100deg);
+        /* Hold pour */
+        top: 20px;
     }
 
     90% {
-        height: 10%;
-        /* Drink */
-    }
-
-    100% {
-        height: 0%;
+        top: -100px;
+        /* Go away */
+        transform: translateX(-50%) rotate(0deg);
     }
 }
 
-/* --- WII PARTY ANIMATION --- */
-.wii-overlay {
+/* --- SLIME / LIQUID --- */
+
+.slime-drops-container {
     position: absolute;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background: rgba(255, 255, 255, 0.2);
-    z-index: 10;
-    pointer-events: none;
-    border-radius: 10px;
-    overflow: hidden;
+    filter: url('#goo');
+    /* SVG FILTER for Gooey effect */
+    z-index: 1001;
 }
 
-.wii-overlay.hidden {
-    display: none;
-}
-
-.mii-container {
-    position: relative;
-    width: 200px;
-    height: 200px;
-}
-
-/* Mii character removed */
-
-.dice {
+.slime-drop {
     position: absolute;
-    width: 30px;
-    height: 30px;
-    background: white;
-    border-radius: 5px;
-    box-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    animation: roll-dice 2s infinite linear;
+    background: #8e18f0;
+    /* Dark Purple */
+    border-radius: 50%;
+    opacity: 0.9;
 }
 
-.dice-1 {
-    top: 50%;
-    left: 40%;
-    animation-delay: 0s;
-}
-
-.dice-2 {
-    top: 60%;
-    left: 55%;
+/* Define Drops */
+.slime-drop.d1 {
+    width: 60px;
+    height: 60px;
+    left: 45%;
+    top: -60px;
+    animation: slime-fall 3s infinite ease-in;
     animation-delay: 0.5s;
 }
 
-.dot {
-    width: 6px;
-    height: 6px;
-    background: black;
-    border-radius: 50%;
+.slime-drop.d2 {
+    width: 90px;
+    height: 120px;
+    left: 42%;
+    top: -120px;
+    animation: slime-fall 3s infinite ease-in;
+    animation-delay: 0.8s;
 }
 
-@keyframes roll-dice {
+.slime-drop.d3 {
+    width: 50px;
+    height: 50px;
+    left: 55%;
+    top: -50px;
+    animation: slime-fall 3s infinite ease-in;
+    animation-delay: 1.2s;
+}
+
+.slime-drop.d4 {
+    width: 150px;
+    /* Big glob */
+    height: 150px;
+    left: 35%;
+    top: -150px;
+    animation: slime-fall 4s infinite ease-in;
+    animation-delay: 1.5s;
+}
+
+@keyframes slime-fall {
     0% {
-        transform: translate(0, 0) rotate(0deg);
-        opacity: 0;
+        top: 55px;
+        /* Start near cup mouth */
+        transform: scale(0.8);
     }
 
-    10% {
-        opacity: 1;
-    }
-
-    50% {
-        transform: translate(20px, -50px) rotate(180deg);
+    30% {
+        transform: scale(1.1);
+        /* Stretch */
     }
 
     100% {
-        transform: translate(50px, 100px) rotate(720deg);
-        opacity: 0;
-    }
-}
-
-/* --- REFINEMENTS --- */
-
-/* Move Close Button Higher */
-.close-btn {
-    top: -60px !important;
-    /* Move up to clear titles */
-    background: rgba(0, 0, 0, 0.8) !important;
-    /* Slightly darker */
-}
-
-/* Remove Overlay Backgrounds */
-.lean-overlay,
-.wii-overlay {
-    background: none !important;
-    /* Transparent */
-}
-
-/* Enhanced Lean Animation */
-.cup-stack {
-    width: 60px;
-    height: 90px;
-    transform: rotate(15deg);
-    filter: drop-shadow(0 0 5px rgba(0, 0, 0, 0.5));
-}
-
-.cup {
-    background: #f0f0f0;
-    /* More realistic white */
-    border: 1px solid #ccc;
-    box-shadow: inset 5px 0 10px rgba(0, 0, 0, 0.05);
-    /* Cylindrical depth */
-}
-
-.cup-bottom {
-    bottom: -8px;
-    left: -3px;
-    transform: scale(0.95);
-    background: #e0e0e0;
-    /* Darker bottom cup */
-    z-index: 1;
-}
-
-.cup-top {
-    z-index: 2;
-}
-
-/* Dripping Liquid */
-.drip {
-    position: absolute;
-    top: 50%;
-    /* Start from middle */
-    left: -5px;
-    /* Over the edge */
-    width: 4px;
-    height: 0;
-    background: #a020f0;
-    border-radius: 2px;
-    opacity: 0;
-    z-index: 3;
-    animation: drip-anim 4s infinite ease-in-out;
-}
-
-@keyframes drip-anim {
-    0% {
-        height: 0;
-        top: 20px;
-        opacity: 0;
-    }
-
-    45% {
-        height: 0;
-        top: 20px;
-        opacity: 1;
-    }
-
-    50% {
-        height: 40px;
-        top: 20px;
-        opacity: 1;
-    }
-
-    /* Drip down */
-    60% {
-        height: 40px;
-        top: 100px;
-        opacity: 0;
-    }
-
-    /* Fall off */
-    100% {
-        height: 0;
-        top: 100px;
-        opacity: 0;
-    }
-}
-
-/* Adjust Liquid Timing to match drip */
-.liquid {
-    animation: pour-lean-detailed 4s infinite ease-in-out;
-}
-
-@keyframes pour-lean-detailed {
-    0% {
-        height: 0%;
-    }
-
-    40% {
-        height: 95%;
-    }
-
-    /* Fill almost to brim */
-    50% {
-        height: 90%;
-    }
-
-    /* Settle */
-    90% {
-        height: 10%;
-    }
-
-    /* Empty */
-    100% {
-        height: 0%;
+        top: 120%;
+        /* Fall off screen */
+        transform: scale(0.9);
     }
 }

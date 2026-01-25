@@ -3,13 +3,13 @@
     --bg-dark: #0a0a0a;
 }
 
-/* 1. BLOCCO ELASTICITÀ E SCROLL PAGINA */
+/* BLOCCO ELASTICITÀ E SCROLL PAGINA */
 html, body {
     height: 100%;
     margin: 0;
     padding: 0;
-    overflow-x: hidden; /* Evita scroll laterale */
-    overscroll-behavior: none; /* Blocca rimbalzo su mobile */
+    overflow-x: hidden;
+    overscroll-behavior: none;
 }
 
 body {
@@ -19,31 +19,27 @@ body {
     position: relative;
 }
 
-/* 2. SFONDO (Immobile) */
+/* SFONDO */
 body::before {
     content: "";
     position: fixed;
     top: 0; left: 0; width: 100%; height: 100%;
-    
     background-image: url('images/sfondo.jpg'); 
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-    
     z-index: -2;
-    opacity: 1;
 }
 
-/* 3. OVERLAY SCURO E LUCI POLIZIA */
+/* OVERLAY SCURO E POLIZIA */
 .bg-overlay {
     position: fixed;
     top: 0; left: 0; width: 100%; height: 100%;
-    background: rgba(0, 0, 0, 0.7); /* Scurisce lo sfondo */
+    background: rgba(0, 0, 0, 0.7);
     z-index: -1;
     pointer-events: none;
 }
 
-/* Animazione Sirena */
 @keyframes siren {
     0% { background-color: rgba(0, 0, 120, 0.6); }   /* Blu */
     50% { background-color: rgba(120, 0, 0, 0.6); }  /* Rosso */
@@ -52,6 +48,16 @@ body::before {
 
 body.police-mode .bg-overlay {
     animation: siren 0.8s infinite;
+}
+
+/* Quando il player è aperto, nascondi la lista canzoni */
+body.player-open .container {
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+/* Ma lascia visibile lo sfondo */
+body.player-open::before {
+    opacity: 1 !important; 
 }
 
 /* CONTENITORE LISTA */
@@ -63,9 +69,9 @@ body.police-mode .bg-overlay {
     padding-bottom: 100px;
     text-align: center;
     z-index: 1;
+    transition: opacity 0.3s ease;
 }
 
-/* LISTA CANZONI */
 .tracklist {
     list-style: none;
     padding: 0;
@@ -77,32 +83,11 @@ body.police-mode .bg-overlay {
     cursor: pointer;
     text-shadow: 0 0 5px var(--neon-green);
     transition: transform 0.2s;
-    
-    /* Centrato, con elementi affiancati (Titolo + Numero) */
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-wrap: wrap; 
 }
 
 .tracklist li:hover {
     transform: scale(1.1);
     color: #fff;
-}
-
-/* STILE CONTATORE NELLA LISTA (Piccolo e grigio) */
-.stream-count {
-    font-size: 0.8rem;
-    color: #666;
-    margin-left: 10px;
-    font-family: sans-serif;
-    opacity: 0.7;
-    white-space: nowrap;
-}
-
-li:hover .stream-count {
-    color: var(--neon-green);
-    opacity: 1;
 }
 
 .footer-note {
@@ -115,14 +100,13 @@ li:hover .stream-count {
     color: white;
 }
 
-/* --- PLAYER POPUP (GRANDE) --- */
+/* --- PLAYER POPUP (EFFETTO VETRO) --- */
 .player-popup {
     position: fixed;
     top: 0; left: 0; width: 100%; height: 100%;
     
-    /* Sfondo semitrasparente chiaro (modifica richiesta) */
     background: rgba(0, 0, 0, 0.4); 
-    backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px); 
     -webkit-backdrop-filter: blur(20px);
     
     display: flex;
@@ -132,6 +116,7 @@ li:hover .stream-count {
     z-index: 100;
     transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
     overflow: hidden; 
+    overscroll-behavior: none;
 }
 
 .player-popup.hidden {
@@ -176,6 +161,7 @@ li:hover .stream-count {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    display: block;
 }
 
 .controls {

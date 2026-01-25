@@ -52,19 +52,13 @@ body.police-mode .bg-overlay {
     animation: siren 0.8s infinite;
 }
 
-/* --- GESTIONE VISIBILITÀ QUANDO IL PLAYER È APERTO --- */
-
-/* Quando il player è aperto, NASCONDIAMO FISICAMENTE la lista */
-/* Questo pulisce lo sfondo del player dalle scritte sotto */
+/* --- VISIBILITÀ: Quando il player apre, la lista sparisce (pulizia sfondo) --- */
 body.player-open .container {
     display: none; 
 }
-
-/* ...ma assicuriamoci che lo sfondo immagine rimanga visibile */
 body.player-open::before {
     opacity: 1 !important;
 }
-
 
 /* CONTENITORE LISTA */
 .container {
@@ -79,7 +73,7 @@ body.player-open::before {
     box-sizing: border-box;
 }
 
-/* LISTA CANZONI (STILE GIGANTE PULITO) */
+/* LISTA CANZONI (GIGANTE E PULITA) */
 .tracklist {
     list-style: none;
     padding: 0;
@@ -112,14 +106,14 @@ body.player-open::before {
     color: white;
 }
 
-/* --- PLAYER POPUP (MODIFICATO) --- */
+/* --- PLAYER POPUP --- */
 .player-popup {
     position: fixed;
     top: 0; left: 0; width: 100%; height: 100%;
     
-    /* MODIFICA QUI: Sfondo più chiaro (0.2) e meno sfocato (10px) */
-    background: rgba(0, 0, 0, 0.2); /* Era 0.4 -> Più luminoso */
-    backdrop-filter: blur(10px);    /* Era 20px -> Meno sfocato */
+    /* MODIFICHE RICHIESTE: PIÙ LUCE, MENO BLUR */
+    background: rgba(0, 0, 0, 0.2); 
+    backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     
     display: flex;
@@ -139,6 +133,27 @@ body.player-open::before {
     width: 90%;
     max-width: 400px;
     text-align: center;
+    position: relative; /* Necessario per il tasto chiudi */
+}
+
+/* TASTO CHIUSURA (CORRETTO) */
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(0, 0, 0, 0.6);
+    border: 1px solid var(--neon-green);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    color: white;
+    font-size: 1.2rem;
+    cursor: pointer;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 10px var(--neon-green);
 }
 
 .neon-text {
@@ -190,11 +205,6 @@ body.player-open::before {
 }
 #seek-slider { 
     width: 70%; accent-color: var(--neon-green); cursor: pointer; margin: 0 10px;
-}
-
-.close-btn {
-    position: absolute; top: -50px; right: 0; background: none; border: none;
-    color: white; font-size: 2rem; cursor: pointer; padding: 10px;
 }
 
 /* --- MINI PLAYER --- */

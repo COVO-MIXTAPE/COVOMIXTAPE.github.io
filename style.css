@@ -332,7 +332,7 @@ body.player-open::before {
     pointer-events: none;
     z-index: 1000;
     /* High z-index to overlay title and art */
-    overflow: hidden;
+    /* overflow: hidden;  <-- REMOVED to allow cup to be seen above */
     /* Removed background darkening as requested */
 }
 
@@ -413,81 +413,29 @@ body.player-open::before {
 
 /* --- SLIME / LIQUID --- */
 
+/* --- SLIME / LIQUID (PARTICLE SYSTEM) --- */
+
 .slime-drops-container {
     position: absolute;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    filter: url('#goo');
-    /* SVG FILTER for Gooey effect */
+    pointer-events: none;
     z-index: 1001;
+    /* Removed SVG filter for clearer individual particles */
 }
 
-.slime-drop {
+.lean-particle {
     position: absolute;
-    background: #8e18f0;
-    /* Dark Purple */
+    background: #a020f0;
+    /* Purple */
     border-radius: 50%;
+    pointer-events: none;
     opacity: 0.9;
+    box-shadow: 0 0 2px rgba(160, 32, 240, 0.5);
 }
 
-/* Define Drops */
-.slime-drop.d1 {
-    width: 60px;
-    height: 60px;
-    left: 45%;
-    top: -60px;
-    animation: slime-fall 3s infinite ease-in;
-    animation-delay: 0.5s;
-}
-
-.slime-drop.d2 {
-    width: 90px;
-    height: 120px;
-    left: 42%;
-    top: -120px;
-    animation: slime-fall 3s infinite ease-in;
-    animation-delay: 0.8s;
-}
-
-.slime-drop.d3 {
-    width: 50px;
-    height: 50px;
-    left: 55%;
-    top: -50px;
-    animation: slime-fall 3s infinite ease-in;
-    animation-delay: 1.2s;
-}
-
-.slime-drop.d4 {
-    width: 150px;
-    /* Big glob */
-    height: 150px;
-    left: 35%;
-    top: -150px;
-    animation: slime-fall 4s infinite ease-in;
-    animation-delay: 1.5s;
-}
-
-@keyframes slime-fall {
-    0% {
-        top: 55px;
-        /* Start near cup mouth */
-        transform: scale(0.8);
-    }
-
-    30% {
-        transform: scale(1.1);
-        /* Stretch */
-    }
-
-    100% {
-        top: 120%;
-        /* Fall off screen */
-        transform: scale(0.9);
-    }
-}
 
 /* --- REFINEMENTS (Restored) --- */
 

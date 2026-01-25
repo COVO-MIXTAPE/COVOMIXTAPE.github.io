@@ -49,24 +49,9 @@
                     <!-- Opaque white cup -->
                     <div class="cup-body"></div>
                 </div>
-                <!-- Slime Drops -->
-                <div class="slime-drops-container">
-                    <div class="slime-drop d1"></div>
-                    <div class="slime-drop d2"></div>
-                    <div class="slime-drop d3"></div>
-                    <div class="slime-drop d4"></div>
-                </div>
+                <!-- Particle System Container (Populated by JS) -->
+                <div id="lean-particles" class="slime-drops-container"></div>
             </div>
-
-            <!-- SVG Filter for Slime Effect -->
-            <svg style="visibility: hidden; position: absolute;" width="0" height="0">
-                <filter id="goo">
-                    <feGaussianBlur in="SourceGraphic" stdDeviation="10" result="blur" />
-                    <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -9"
-                        result="goo" />
-                    <feComposite in="SourceGraphic" in2="goo" operator="atop" />
-                </filter>
-            </svg>
             <!-- WII PARTY ANIMATION (Full Screen) -->
             <div id="wii-overlay" class="wii-overlay hidden">
                 <!-- Dice 1 (Wrapper strategy for bounce) -->

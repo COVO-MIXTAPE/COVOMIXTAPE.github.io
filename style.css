@@ -52,7 +52,7 @@ body.police-mode .bg-overlay {
     animation: siren 0.8s infinite;
 }
 
-/* --- VISIBILITÀ: Quando il player apre, la lista sparisce (pulizia sfondo) --- */
+/* NASCONDI LISTA QUANDO PLAYER APERTO */
 body.player-open .container {
     display: none; 
 }
@@ -73,7 +73,7 @@ body.player-open::before {
     box-sizing: border-box;
 }
 
-/* LISTA CANZONI (GIGANTE E PULITA) */
+/* LISTA CANZONI */
 .tracklist {
     list-style: none;
     padding: 0;
@@ -81,7 +81,7 @@ body.player-open::before {
 }
 
 .tracklist li {
-    font-size: 2.2rem; /* GRANDISSIMO */
+    font-size: 2.2rem; 
     margin: 25px 0;
     cursor: pointer;
     text-shadow: 0 0 8px var(--neon-green);
@@ -111,9 +111,8 @@ body.player-open::before {
     position: fixed;
     top: 0; left: 0; width: 100%; height: 100%;
     
-    /* MODIFICHE RICHIESTE: PIÙ LUCE, MENO BLUR */
-    background: rgba(0, 0, 0, 0.2); 
-    backdrop-filter: blur(10px);
+    background: rgba(0, 0, 0, 0.2); /* Sfondo chiaro */
+    backdrop-filter: blur(10px);    /* Blur leggero */
     -webkit-backdrop-filter: blur(10px);
     
     display: flex;
@@ -133,10 +132,10 @@ body.player-open::before {
     width: 90%;
     max-width: 400px;
     text-align: center;
-    position: relative; /* Necessario per il tasto chiudi */
+    position: relative; 
 }
 
-/* TASTO CHIUSURA (CORRETTO) */
+/* TASTO CHIUSURA (Freccetta) */
 .close-btn {
     position: absolute;
     top: 10px;

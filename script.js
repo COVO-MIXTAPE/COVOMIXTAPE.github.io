@@ -46,7 +46,7 @@ const playerPopup = document.getElementById('player-popup');
 const playBtn = document.getElementById('play-btn');
 const titleEl = document.getElementById('current-title');
 const artistEl = document.getElementById('current-artist');
-const countDisplay = document.getElementById('count-display'); // Contatore Player
+const countDisplay = document.getElementById('count-display'); 
 const seekSlider = document.getElementById('seek-slider');
 const currentTimeEl = document.getElementById('current-time');
 const durationEl = document.getElementById('duration');
@@ -56,8 +56,9 @@ const miniArtist = document.getElementById('mini-artist');
 const miniPlayBtn = document.getElementById('mini-play-btn');
 const miniInfoArea = document.getElementById('mini-info-area');
 const shareBtn = document.getElementById('share-btn');
+const closeBtn = document.getElementById('close-player');
 
-// 1. GENERA LISTA (Semplice, senza numeri)
+// 1. GENERA LISTA
 tracks.forEach((track, index) => {
     const li = document.createElement('li');
     li.innerText = track.title; 
@@ -65,19 +66,24 @@ tracks.forEach((track, index) => {
     tracklistEl.appendChild(li);
 });
 
-// 2. DEEP LINKING
-window.addEventListener('load', () => {
-    const urlParams = new URLSearchParams(window.location.search);
-    const trackId = urlParams.get('track');
-    if (trackId) {
-        const foundIndex = tracks.findIndex(t => t.id === trackId);
-        if (foundIndex !== -1) openPlayer(foundIndex, false);
+// 2. GESTIONE TASTO INDIETRO (HISTORY API)
+window.addEventListener('popstate', (event) => {
+    // Se il tasto indietro viene premuto e il player è aperto, lo chiudiamo
+    if (!playerPopup.classList.contains('hidden')) {
+        closeFullPlayer(true); // true = non fare history.back() di nuovo
     }
 });
 
-// 3. LOGICA PLAYER
+// 3. APERTURA PLAYER
 function openPlayer(index, autoPlay = true) {
     miniPlayer.classList.add('hidden'); 
+    
+    // Se il player è chiuso, AGGIUNGIAMO UNO STATO ALLA STORIA
+    // Così se premi indietro, torni "qui" (player chiuso) invece di uscire
+    if (playerPopup.classList.contains('hidden')) {
+        history.pushState({playerOpen: true}, "", "");
+    }
+
     document.body.classList.add('player-open');
 
     if (currentTrackIndex === index && audio.src) {
@@ -93,7 +99,15 @@ function openPlayer(index, autoPlay = true) {
     if (autoPlay) playAudio();
 }
 
-function closeFullPlayer() {
+// 4. CHIUSURA PLAYER
+function closeFullPlayer(fromHistory = false) {
+    // Se clicco la freccetta, simulo il tasto indietro
+    if (!fromHistory) {
+        history.back();
+        return; // Ci penserà l'evento 'popstate' a chiudere graficamente
+    }
+
+    // Chiude graficamente il player
     playerPopup.classList.add('hidden');
     document.body.classList.remove('player-open');
     if (audio.src) miniPlayer.classList.remove('hidden');
@@ -108,7 +122,7 @@ function loadTrack(index) {
     miniTitle.innerText = track.title;
     miniArtist.innerText = track.artist;
     
-    // --- DATABASE: Aggiorna contatore nel player ---
+    // Database Firebase
     if(countDisplay) {
         countDisplay.innerText = "..."; 
         const countRef = ref(db, 'plays/' + track.id);
@@ -193,7 +207,10 @@ async function shareTrack() {
 playBtn.addEventListener('click', () => isPlaying ? pauseAudio() : playAudio());
 document.getElementById('next-btn').addEventListener('click', nextTrack);
 document.getElementById('prev-btn').addEventListener('click', prevTrack);
-document.getElementById('close-player').addEventListener('click', closeFullPlayer);
+
+// QUI C'È IL LISTENER PER LA FRECCETTA (Usa closeFullPlayer senza argomenti -> fa history.back)
+closeBtn.addEventListener('click', () => closeFullPlayer(false));
+
 document.getElementById('shuffle-btn').addEventListener('click', function() {
     isShuffle = !isShuffle;
     this.style.color = isShuffle ? 'white' : 'var(--neon-green)';
@@ -206,6 +223,10 @@ miniPlayBtn.addEventListener('click', (e) => {
 });
 miniInfoArea.addEventListener('click', () => {
     miniPlayer.classList.add('hidden');
+    // Quando riapro dal mini-player, aggiungo di nuovo lo stato alla storia
+    if (playerPopup.classList.contains('hidden')) {
+        history.pushState({playerOpen: true}, "", "");
+    }
     document.body.classList.add('player-open');
     playerPopup.classList.remove('hidden');
 });

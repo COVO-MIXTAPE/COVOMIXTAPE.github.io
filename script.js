@@ -39,6 +39,7 @@ let currentTrackIndex = 0;
 let isPlaying = false;
 let audio = new Audio();
 let isShuffle = false;
+let hasStreamCounted = false; // NUOVA VARIABILE DI CONTROLLO
 
 // DOM
 const tracklistEl = document.getElementById('tracklist');
@@ -66,11 +67,18 @@ tracks.forEach((track, index) => {
     tracklistEl.appendChild(li);
 });
 
+<<<<<<< Updated upstream
 // 2. GESTIONE TASTO INDIETRO (HISTORY API)
 window.addEventListener('popstate', (event) => {
     // Se il tasto indietro viene premuto e il player è aperto, lo chiudiamo
     if (!playerPopup.classList.contains('hidden')) {
         closeFullPlayer(true); // true = non fare history.back() di nuovo
+=======
+// 2. GESTIONE TASTO INDIETRO
+window.addEventListener('popstate', (event) => {
+    if (!playerPopup.classList.contains('hidden')) {
+        closeFullPlayer(true); 
+>>>>>>> Stashed changes
     }
 });
 
@@ -78,8 +86,11 @@ window.addEventListener('popstate', (event) => {
 function openPlayer(index, autoPlay = true) {
     miniPlayer.classList.add('hidden'); 
     
+<<<<<<< Updated upstream
     // Se il player è chiuso, AGGIUNGIAMO UNO STATO ALLA STORIA
     // Così se premi indietro, torni "qui" (player chiuso) invece di uscire
+=======
+>>>>>>> Stashed changes
     if (playerPopup.classList.contains('hidden')) {
         history.pushState({playerOpen: true}, "", "");
     }
@@ -99,6 +110,7 @@ function openPlayer(index, autoPlay = true) {
     if (autoPlay) playAudio();
 }
 
+<<<<<<< Updated upstream
 // 4. CHIUSURA PLAYER
 function closeFullPlayer(fromHistory = false) {
     // Se clicco la freccetta, simulo il tasto indietro
@@ -108,12 +120,22 @@ function closeFullPlayer(fromHistory = false) {
     }
 
     // Chiude graficamente il player
+=======
+function closeFullPlayer(fromHistory = false) {
+    if (!fromHistory) {
+        history.back();
+        return; 
+    }
+>>>>>>> Stashed changes
     playerPopup.classList.add('hidden');
     document.body.classList.remove('player-open');
     if (audio.src) miniPlayer.classList.remove('hidden');
 }
 
 function loadTrack(index) {
+    // RESETTIAMO IL CONTATORE PER LA NUOVA TRACCIA
+    hasStreamCounted = false; 
+
     const track = tracks[index];
     audio.src = track.src;
     
@@ -122,7 +144,11 @@ function loadTrack(index) {
     miniTitle.innerText = track.title;
     miniArtist.innerText = track.artist;
     
+<<<<<<< Updated upstream
     // Database Firebase
+=======
+    // Database Firebase (Lettura)
+>>>>>>> Stashed changes
     if(countDisplay) {
         countDisplay.innerText = "..."; 
         const countRef = ref(db, 'plays/' + track.id);
@@ -150,12 +176,17 @@ function playAudio() {
             playBtn.innerHTML = '<i class="fas fa-pause"></i>';
             miniPlayBtn.innerHTML = '<i class="fas fa-pause"></i>';
             
+<<<<<<< Updated upstream
             // Incrementa Stream
             const trackId = tracks[currentTrackIndex].id;
             const countRef = ref(db, 'plays/' + trackId);
             runTransaction(countRef, (currentPlays) => {
                 return (currentPlays || 0) + 1;
             });
+=======
+            // NOTA: HO RIMOSSO IL CODICE DI FIREBASE DA QUI.
+            // ORA SI TROVA DENTRO 'timeupdate' (vedi sotto)
+>>>>>>> Stashed changes
 
         }).catch(error => {
             console.log("Autoplay blocked");
@@ -207,8 +238,11 @@ async function shareTrack() {
 playBtn.addEventListener('click', () => isPlaying ? pauseAudio() : playAudio());
 document.getElementById('next-btn').addEventListener('click', nextTrack);
 document.getElementById('prev-btn').addEventListener('click', prevTrack);
+<<<<<<< Updated upstream
 
 // QUI C'È IL LISTENER PER LA FRECCETTA (Usa closeFullPlayer senza argomenti -> fa history.back)
+=======
+>>>>>>> Stashed changes
 closeBtn.addEventListener('click', () => closeFullPlayer(false));
 
 document.getElementById('shuffle-btn').addEventListener('click', function() {
@@ -223,7 +257,10 @@ miniPlayBtn.addEventListener('click', (e) => {
 });
 miniInfoArea.addEventListener('click', () => {
     miniPlayer.classList.add('hidden');
+<<<<<<< Updated upstream
     // Quando riapro dal mini-player, aggiungo di nuovo lo stato alla storia
+=======
+>>>>>>> Stashed changes
     if (playerPopup.classList.contains('hidden')) {
         history.pushState({playerOpen: true}, "", "");
     }
@@ -233,7 +270,27 @@ miniInfoArea.addEventListener('click', () => {
 
 audio.addEventListener('ended', nextTrack);
 
+<<<<<<< Updated upstream
+=======
+// --- AGGIORNAMENTO TEMPO E CONTEGGIO STREAM ---
+>>>>>>> Stashed changes
 audio.addEventListener('timeupdate', () => {
+    
+    // 1. LOGICA CONTEGGIO 30 SECONDI
+    // Se la canzone ha superato i 30 secondi E non l'abbiamo ancora contata:
+    if (audio.currentTime > 30 && !hasStreamCounted) {
+        hasStreamCounted = true; // Blocca ulteriori conteggi per questa sessione
+        
+        // Esegui la transazione su Firebase
+        const trackId = tracks[currentTrackIndex].id;
+        const countRef = ref(db, 'plays/' + trackId);
+        runTransaction(countRef, (currentPlays) => {
+            return (currentPlays || 0) + 1;
+        });
+        console.log("Stream registrato (+30s)");
+    }
+
+    // 2. GESTIONE PROGRESS BAR (Standard)
     if(audio.duration) {
         const progress = (audio.currentTime / audio.duration) * 100;
         seekSlider.value = progress;

@@ -353,7 +353,30 @@ body.player-open::before {
     transform-origin: top center;
 }
 
-/* ... (cup-body styles unchanged) ... */
+.cup-body {
+    width: 70px;
+    height: 100px;
+    background: #FFFFFF;
+    border: 1px solid #ddd;
+    border-radius: 5px 5px 30px 30px;
+    box-shadow: -5px 5px 15px rgba(0, 0, 0, 0.3);
+    position: relative;
+}
+
+/* Double cup detailing */
+.cup-body::after {
+    content: "";
+    position: absolute;
+    bottom: -5px;
+    left: -2px;
+    width: 74px;
+    height: 30px;
+    background: #f0f0f0;
+    border-radius: 5px 5px 35px 35px;
+    z-index: -1;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+}
+
 
 @keyframes pour-cup-rotate {
 
@@ -453,15 +476,21 @@ body.player-open::before {
     height: 80px;
     transform-style: preserve-3d;
     /* Preserve 3D for nested children */
-    /* Different z-index to help perceived depth */
 }
 
+/* Different starting positions to avoid overlap */
 .x-1 {
     z-index: 1004;
+    left: 10%;
+    /* Start at 10% from left */
+    top: 10%;
 }
 
 .x-2 {
     z-index: 1005;
+    left: 60%;
+    /* Start at 60% from left */
+    top: 50%;
 }
 
 .dice-wrapper-y {
@@ -493,8 +522,6 @@ body.player-open::before {
     display: flex;
     /* For dots? No, dots are absolute usually or grid */
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
-    opacity: 0.95;
-    /* Slight transparency for realism? */
     backface-visibility: hidden;
     /* Hide back faces when flipped */
 }

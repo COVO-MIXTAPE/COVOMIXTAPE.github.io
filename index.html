@@ -1,10 +1,65 @@
-<div class="controls">
-    <button id="shuffle-btn"><i class="fas fa-random"></i></button>
-    <button id="prev-btn"><i class="fas fa-step-backward"></i></button>
-    
-    <button id="play-btn" class="main-play"><i class="fas fa-play"></i></button>
-    
-    <button id="next-btn"><i class="fas fa-step-forward"></i></button>
-    
-    <button id="share-btn"><i class="fas fa-share-alt"></i></button>
-</div>
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>COVO MIXTAPE</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+
+    <div class="bg-overlay"></div>
+
+    <div class="container">
+        <ul class="tracklist" id="tracklist"></ul>
+        
+        <div class="footer-note">
+            PARENTAL ADVISORY EXPLICIT CONTENT
+        </div>
+    </div>
+
+    <div id="player-popup" class="player-popup hidden">
+        <div class="popup-content">
+            <button id="close-player" class="close-btn"><i class="fas fa-chevron-down"></i></button>
+            
+            <h2 id="current-title" class="neon-text">Titolo Traccia</h2>
+            <h3 id="current-artist" class="artist-text">Artisti...</h3>
+
+            <p id="play-counter" style="color: #bbb; font-family: sans-serif; margin-top: -10px; margin-bottom: 20px; font-size: 0.9rem;">
+                <i class="fas fa-fire" style="color: orange;"></i> 
+                <span id="count-display">...</span> Streams
+            </p>
+
+            <div class="cover-art">
+                <img src="images/cover.jpg" alt="Covo Mixtape Cover" id="album-cover">
+            </div>
+
+            <div class="timeline-container">
+                <span id="current-time">0:00</span>
+                <input type="range" id="seek-slider" max="100" value="0">
+                <span id="duration">0:00</span>
+            </div>
+
+            <div class="controls">
+                <button id="shuffle-btn"><i class="fas fa-random"></i></button>
+                <button id="prev-btn"><i class="fas fa-step-backward"></i></button>
+                <button id="play-btn" class="main-play"><i class="fas fa-play"></i></button>
+                <button id="next-btn"><i class="fas fa-step-forward"></i></button>
+                <button id="share-btn"><i class="fas fa-share-alt"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <div id="mini-player" class="mini-player hidden">
+        <div class="mini-info" id="mini-info-area">
+            <p id="mini-title" class="truncate">Titolo Canzone</p>
+            <p id="mini-artist" class="truncate">Artista</p>
+        </div>
+        <button id="mini-play-btn"><i class="fas fa-pause"></i></button>
+    </div>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>

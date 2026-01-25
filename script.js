@@ -327,7 +327,9 @@ function createParticle(container) {
         startX = window.innerWidth / 2 + (Math.random() * 40 - 20); // Fallback
     }
 
-    const startY = 60; // Slightly down from top (where cup pours)
+    // Cup is at top: -40px during pour, and cup body is 100px tall
+    // When tilted, the mouth is roughly at 50px from viewport top
+    const startY = 50; // Spawn from cup mouth height (raised to match tilted cup)
 
     particle.style.left = startX + 'px';
     particle.style.top = startY + 'px';

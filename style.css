@@ -4,14 +4,13 @@
 }
 
 /* 1. BLOCCO ELASTICITÀ E SCROLL PAGINA */
-/* Questo è il blocco che mancava: permette lo scroll ma evita il rimbalzo bianco su iPhone */
 html, body {
     height: 100%;
     margin: 0;
     padding: 0;
-    overflow-x: hidden; /* Solo orizzontale bloccato, verticale LIBERO */
-    overscroll-behavior-y: none; /* Blocca rimbalzo sopra/sotto */
-    -webkit-overflow-scrolling: touch; /* Scroll fluido su iOS */
+    overflow-x: hidden; 
+    overscroll-behavior-y: none; 
+    -webkit-overflow-scrolling: touch; 
 }
 
 body {
@@ -19,7 +18,6 @@ body {
     font-family: 'Permanent Marker', cursive;
     color: var(--neon-green);
     position: relative;
-    /* Rimuoviamo overflow: hidden da qui se c'era, per permettere lo scroll */
 }
 
 /* 2. SFONDO FISSO */
@@ -57,17 +55,17 @@ body.police-mode .bg-overlay {
 /* CONTENITORE LISTA */
 .container {
     position: relative;
-    min-height: 100vh; /* Assicura che copra tutto lo schermo */
+    min-height: 100vh;
     padding-top: 150px; 
     padding-left: 20px;
     padding-right: 20px;
-    padding-bottom: 120px; /* Spazio extra in fondo per lo scroll */
+    padding-bottom: 120px; /* Spazio per scrollare oltre il player */
     text-align: center;
     z-index: 1;
     box-sizing: border-box;
 }
 
-/* LISTA CANZONI (STILE ORIGINALE CENTRATO) */
+/* LISTA CANZONI (STILE GIGANTE) */
 .tracklist {
     list-style: none;
     padding: 0;
@@ -75,12 +73,13 @@ body.police-mode .bg-overlay {
 }
 
 .tracklist li {
-    font-size: 1.6rem; /* Grandi */
-    margin: 20px 0;
+    font-size: 2.2rem; /* GRANDISSIMO */
+    margin: 25px 0;
     cursor: pointer;
-    text-shadow: 0 0 5px var(--neon-green);
+    text-shadow: 0 0 8px var(--neon-green);
     transition: transform 0.2s;
-    display: block; /* Blocchi unici centrati */
+    display: block; 
+    border: none;
 }
 
 .tracklist li:hover {
@@ -88,13 +87,14 @@ body.police-mode .bg-overlay {
     color: #fff;
 }
 
-/* NUMERINO FLOTTANTE ACCANTO AL TITOLO */
+/* NUMERINO FLOTTANTE */
 .stream-count {
-    font-size: 0.7rem;
-    color: #666;
+    font-size: 0.9rem; /* Piccolo e discreto */
+    color: #888;
     margin-left: 10px;
     vertical-align: middle;
     font-family: sans-serif;
+    font-weight: normal;
     opacity: 0.7;
 }
 

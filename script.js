@@ -316,11 +316,18 @@ function createParticle(container) {
     particle.classList.add('lean-particle');
 
     // Initial Position (Top Center - relative to container)
-    // Cup is at top: -40px. Let's spawn near there.
-    // Container is full screen fixed/absolute. 
-    // We assume cup is horizontally centered.
-    const startX = window.innerWidth / 2 + (Math.random() * 40 - 20); // Random spread
-    const startY = 60; // Slightly down from top
+    // Find the cover art to spawn above it
+    const coverEl = document.querySelector('.cover-art');
+    let startX = window.innerWidth / 2; // Fallback to center
+
+    if (coverEl) {
+        const coverRect = coverEl.getBoundingClientRect();
+        startX = coverRect.left + (coverRect.width / 2) + (Math.random() * 60 - 30); // Center of cover + random spread
+    } else {
+        startX = window.innerWidth / 2 + (Math.random() * 40 - 20); // Fallback
+    }
+
+    const startY = 60; // Slightly down from top (where cup pours)
 
     particle.style.left = startX + 'px';
     particle.style.top = startY + 'px';

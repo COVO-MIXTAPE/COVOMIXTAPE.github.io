@@ -2,7 +2,7 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-app.js";
 import { getDatabase, ref, onValue, runTransaction } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-database.js";
 
-// --- TUA CONFIGURAZIONE ---
+// --- CONFIGURAZIONE ---
 const firebaseConfig = {
   apiKey: "AIzaSyDUvL7Oe2Z-Bd87t_L7fZE-cqVxIyvVrUI",
   authDomain: "covostats-69eba.firebaseapp.com",
@@ -57,10 +57,10 @@ const miniPlayBtn = document.getElementById('mini-play-btn');
 const miniInfoArea = document.getElementById('mini-info-area');
 const shareBtn = document.getElementById('share-btn');
 
-// 1. GENERA LISTA (SOLO TITOLI PULITI)
+// 1. GENERA LISTA (Semplice, senza numeri)
 tracks.forEach((track, index) => {
     const li = document.createElement('li');
-    li.innerText = track.title; // Niente contatori qui
+    li.innerText = track.title; 
     li.addEventListener('click', () => openPlayer(index));
     tracklistEl.appendChild(li);
 });
@@ -108,7 +108,7 @@ function loadTrack(index) {
     miniTitle.innerText = track.title;
     miniArtist.innerText = track.artist;
     
-    // --- DATABASE LIVE: SOLO NEL PLAYER ---
+    // --- DATABASE: Aggiorna contatore nel player ---
     if(countDisplay) {
         countDisplay.innerText = "..."; 
         const countRef = ref(db, 'plays/' + track.id);
@@ -136,7 +136,7 @@ function playAudio() {
             playBtn.innerHTML = '<i class="fas fa-pause"></i>';
             miniPlayBtn.innerHTML = '<i class="fas fa-pause"></i>';
             
-            // Incrementa Stream (+1)
+            // Incrementa Stream
             const trackId = tracks[currentTrackIndex].id;
             const countRef = ref(db, 'plays/' + trackId);
             runTransaction(countRef, (currentPlays) => {

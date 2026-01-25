@@ -40,18 +40,7 @@
 
             <div class="cover-art">
                 <img src="images/cover.jpg" alt="Covo Mixtape Cover" id="album-cover">
-                <!-- WII PARTY ANIMATION -->
-                <div id="wii-overlay" class="wii-overlay hidden">
-                    <div class="mii-container">
-                        <div class="dice dice-1">
-                            <div class="dot dot-center"></div>
-                        </div>
-                        <div class="dice dice-2">
-                            <div class="dot dot-1"></div>
-                            <div class="dot dot-2"></div>
-                        </div>
-                    </div>
-                </div>
+
             </div>
 
             <!-- LEAN ANIMATION (Moved out of cover-art) -->
@@ -78,15 +67,24 @@
                     <feComposite in="SourceGraphic" in2="goo" operator="atop" />
                 </filter>
             </svg>
-            <!-- WII PARTY ANIMATION -->
+            <!-- WII PARTY ANIMATION (Full Screen) -->
             <div id="wii-overlay" class="wii-overlay hidden">
-                <div class="mii-container">
-                    <div class="dice dice-1">
-                        <div class="dot dot-center"></div>
+                <!-- Dice 1 (Wrapper strategy for bounce) -->
+                <div class="dice-wrapper-x x-1">
+                    <div class="dice-wrapper-y y-1">
+                        <div class="dice dice-large">
+                            <div class="dot dot-center"></div>
+                        </div>
                     </div>
-                    <div class="dice dice-2">
-                        <div class="dot dot-1"></div>
-                        <div class="dot dot-2"></div>
+                </div>
+
+                <!-- Dice 2 -->
+                <div class="dice-wrapper-x x-2">
+                    <div class="dice-wrapper-y y-2">
+                        <div class="dice dice-large">
+                            <div class="dot dot-1"></div>
+                            <div class="dot dot-2"></div>
+                        </div>
                     </div>
                 </div>
             </div>

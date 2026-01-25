@@ -289,6 +289,7 @@ function updateMediaSession(track) {
             title: track.title,
             artist: track.artist,
 
+            artwork: [{ src: 'images/cover.jpg', sizes: '512x512', type: 'image/jpeg' }]
         });
         navigator.mediaSession.setActionHandler('play', playAudio);
         navigator.mediaSession.setActionHandler('pause', pauseAudio);

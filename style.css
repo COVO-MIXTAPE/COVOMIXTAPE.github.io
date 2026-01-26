@@ -389,7 +389,7 @@ body.player-open::before {
     }
 
     10% {
-        top: -90px;
+        top: -40px;
         /* Appear higher above cover */
         transform: translateX(-50%) rotate(0deg);
     }
@@ -402,7 +402,7 @@ body.player-open::before {
     80% {
         transform: translateX(-50%) rotate(100deg);
         /* Hold pour */
-        top: -90px;
+        top: -40px;
         /* Stay higher */
     }
 

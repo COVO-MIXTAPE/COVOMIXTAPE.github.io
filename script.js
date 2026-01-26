@@ -269,8 +269,13 @@ audio.addEventListener('ended', nextTrack);
 // --- LOGICA 30 SECONDI ---
 audio.addEventListener('timeupdate', () => {
 
-    // Se siamo oltre i 30 secondi e non abbiamo ancora contato
-    if (audio.currentTime > 30 && !hasStreamCounted) {
+    // Se siamo oltre i 30 secondi (o 10 per gli skit) e non abbiamo ancora contato
+    const currentTrack = tracks[currentTrackIndex];
+    // Check if it's a skit
+    const isSkit = currentTrack.title.toUpperCase().includes("SKIT");
+    const threshold = isSkit ? 10 : 30;
+
+    if (audio.currentTime > threshold && !hasStreamCounted) {
         hasStreamCounted = true; // Blocca doppio conteggio
 
         const trackId = tracks[currentTrackIndex].id;

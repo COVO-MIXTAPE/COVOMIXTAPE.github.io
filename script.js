@@ -416,13 +416,11 @@ function createParticle(container) {
     // Cup is relative to this container
 
     // Center of cover art (width 250 / 2 = 125)
-    // USER REQUEST: "sposta a sinistra 1cm" (approx 40px). Prev was -35. Now -75.
-    let startX = 125 - 75 + (Math.random() * 4 - 2);
+    // USER REQUEST: "sposta a destra 0.5cm" (approx 20px). Prev was -75. Now -55.
+    let startX = 125 - 55 + (Math.random() * 4 - 2);
 
-    // USER REQUEST: "alza cup 1cm" (CSS -160) BUT "sposta lean in basso 1cm" (-110 + 40 = -70).
-    // This effectively lowers the spawn relative to the NEW cup height, or maybe relative to prev.
-    // Setting to -70.
-    let startY = -70;
+    // USER REQUEST: "alza cup 0.5cm" (-180) BUT "sposta lean in basso 0.5cm" (-70 + 20 = -50).
+    let startY = -50;
 
     particle.style.left = startX + 'px';
     particle.style.top = startY + 'px';

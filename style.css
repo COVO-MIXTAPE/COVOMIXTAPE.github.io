@@ -105,7 +105,8 @@ body.player-open::before {
     margin: 25px 0;
     cursor: pointer;
     /* Sharper glow: tight shadow + wider soft glow + text rendering fix */
-    text-shadow: 0 0 3px var(--neon-green), 0 0 10px var(--neon-green);
+    /* USER REQUEST: "diminuisci il glow" */
+    text-shadow: 0 0 1px var(--neon-green), 0 0 5px var(--neon-green);
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     white-space: nowrap;
@@ -190,7 +191,8 @@ body.player-open::before {
 .neon-text {
     font-size: 2rem;
     margin-bottom: 5px;
-    text-shadow: 0 0 3px var(--neon-green), 0 0 12px var(--neon-green);
+    /* USER REQUEST: "diminuisci il glow" */
+    text-shadow: 0 0 2px var(--neon-green), 0 0 6px var(--neon-green);
     text-rendering: optimizeLegibility;
 }
 
@@ -199,7 +201,7 @@ body.player-open::before {
     font-size: 1.1rem;
     color: #fff;
     font-family: sans-serif;
-    text-shadow: 0 0 5px var(--neon-green);
+    text-shadow: 0 0 2px var(--neon-green);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -239,7 +241,7 @@ body.player-open::before {
     font-size: 1.8rem;
     margin: 0 10px;
     cursor: pointer;
-    text-shadow: 0 0 10px var(--neon-green);
+    text-shadow: 0 0 5px var(--neon-green);
     padding: 10px;
 }
 

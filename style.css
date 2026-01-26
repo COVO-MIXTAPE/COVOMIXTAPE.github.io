@@ -654,6 +654,7 @@ body.player-open::before {
 }
 
 /* --- FIAT 600 DRIFT ANIMATION --- */
+/* --- FIAT 600 DRIFT ANIMATION --- */
 .fiat-drift-container {
     position: absolute;
     top: 50%;
@@ -675,21 +676,24 @@ body.player-open::before {
 
 .fiat-orbit-wrapper {
     position: absolute;
-    width: 400px;
-    /* Diameter of orbit */
-    height: 400px;
+    width: 70vw;
+    /* Responsive width */
+    height: 70vw;
+    max-width: 350px;
+    max-height: 350px;
     animation: orbit-spin 3s linear infinite;
 }
 
 .fiat-car {
     position: absolute;
-    top: -50px;
-    /* Offset from center of wrapper to edge */
+    top: -40px;
+    /* Adjust offset based on new size */
     left: 50%;
     transform: translateX(-50%);
-    width: 150px;
+    width: 100px;
+    /* Smaller car */
     height: auto;
-    filter: drop-shadow(0 0 10px rgba(57, 255, 20, 0.5));
+    filter: drop-shadow(0 0 5px rgba(57, 255, 20, 0.5));
     animation: car-counter-spin 3s linear infinite, car-shake 0.1s ease-in-out infinite;
 }
 
@@ -722,17 +726,17 @@ body.player-open::before {
     }
 
     25% {
-        margin-top: -2px;
-        margin-left: 2px;
+        margin-top: -1px;
+        margin-left: 1px;
     }
 
     50% {
-        margin-top: 2px;
-        margin-left: -2px;
+        margin-top: 1px;
+        margin-left: -1px;
     }
 
     75% {
-        margin-top: -2px;
-        margin-left: -2px;
+        margin-top: -1px;
+        margin-left: -1px;
     }
 }

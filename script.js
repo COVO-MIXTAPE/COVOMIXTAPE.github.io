@@ -396,12 +396,17 @@ function createParticle(container) {
     if (pourPoint) {
         const rect = pourPoint.getBoundingClientRect();
         // Spawning exactly at the visual element's position on screen
-        startX = rect.left + (Math.random() * 5); // Slight randomness
-        startY = rect.top + (Math.random() * 5);
+        // USER REQUEST: "centrala rispetto allo schermo" -> Force Center X
+        startX = (window.innerWidth / 2) + (Math.random() * 5 - 2.5);
+
+        // USER REQUEST: "abbassa la lean di 0.5 cm"
+        // Lowering spawn point slightly more? Or just landing?
+        // Let's lower spawn Y as well to be safe.
+        startY = rect.top + 20 + (Math.random() * 5);
     } else {
-        // Fallback (only if HTML not updated yet)
+        // Fallback
         startX = window.innerWidth / 2;
-        startY = 50;
+        startY = 70;
     }
 
     particle.style.left = startX + 'px';
@@ -440,9 +445,10 @@ function createParticle(container) {
 
             // Check intersection logic (simplified)
             // Particle is a point (approximated)
-            // LANDING HEIGHT ADJUSTMENT: "About 1 cm higher"
-            // Increased from 40 to 80 to simulate landing higher (on "top" of imaginary object)
-            const virtualTop = rect.top - 80;
+            // LANDING HEIGHT ADJUSTMENT: "About 1 cm higher" was -80.
+            // USER REQUEST: "abbassa la lean di 0.5 cm" -> Move DOWN.
+            // 0.5cm approx 20px. -80 + 20 = -60.
+            const virtualTop = rect.top - 60;
 
             if (newTop > virtualTop && newTop < rect.bottom &&
                 newLeft > rect.left && newLeft < rect.right) {
@@ -495,9 +501,10 @@ function startFiatAnimation() {
     let y = Math.random() * (window.innerHeight - 150);
 
     // Initial Velocity (Random Speed & Direction)
-    // Speed between 2 and 5 pixels per frame
+    // Speed between 2 and 5 pixels per frame for X
     let vx = (Math.random() * 3 + 2) * (Math.random() > 0.5 ? 1 : -1);
-    let vy = (Math.random() * 3 + 2) * (Math.random() > 0.5 ? 1 : -1);
+    // Slower vertical speed (0.5 to 1.5 pixels per frame)
+    let vy = (Math.random() * 1 + 0.5) * (Math.random() > 0.5 ? 1 : -1);
 
     function update() {
         if (!window.fiatAnimationFrame) return;

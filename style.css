@@ -68,7 +68,7 @@ body::before {
 }
 
 body.police-mode .bg-overlay {
-    animation: siren 0.8s infinite;
+    animation: siren 2.0s infinite;
 }
 
 /* NASCONDI LISTA QUANDO PLAYER APERTO */

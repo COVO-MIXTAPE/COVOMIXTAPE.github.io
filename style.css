@@ -663,7 +663,7 @@ body.player-open::before {
     height: 100%;
     transform: translate(-50%, -50%);
     pointer-events: none;
-    z-index: 2000;
+    z-index: 0;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -676,67 +676,78 @@ body.player-open::before {
 
 .fiat-orbit-wrapper {
     position: absolute;
-    width: 70vw;
-    /* Responsive width */
-    height: 70vw;
-    max-width: 350px;
-    max-height: 350px;
-    animation: orbit-spin 3s linear infinite;
+    width: 90vw;
+    /* Slightly larger orbit to clear cover */
+    height: 90vw;
+    border-radius: 50%;
+    max-width: 400px;
+    max-height: 400px;
+    animation: orbit-spin 4s linear infinite;
+    z-index: 20;
+    /* Default high */
 }
 
 .fiat-car {
     position: absolute;
-    top: -40px;
-    /* Adjust offset based on new size */
+    top: -50px;
     left: 50%;
     transform: translateX(-50%);
-    width: 100px;
-    /* Smaller car */
+    width: 120px;
     height: auto;
-    filter: drop-shadow(0 0 5px rgba(57, 255, 20, 0.5));
-    animation: car-counter-spin 3s linear infinite, car-shake 0.1s ease-in-out infinite;
+    animation: car-orient 4s linear infinite;
 }
 
+/* Orbit spins and toggles z-index to go behind cover */
 @keyframes orbit-spin {
     0% {
         transform: rotate(0deg);
-    }
-
-    100% {
-        transform: rotate(360deg);
-    }
-}
-
-@keyframes car-counter-spin {
-    0% {
-        transform: translateX(-50%) rotate(0deg);
-    }
-
-    100% {
-        transform: translateX(-50%) rotate(-360deg);
-    }
-}
-
-@keyframes car-shake {
-
-    0%,
-    100% {
-        margin-top: 0;
-        margin-left: 0;
+        z-index: 20;
     }
 
     25% {
-        margin-top: -1px;
-        margin-left: 1px;
+        z-index: 5;
     }
 
+    /* Start going behind */
     50% {
-        margin-top: 1px;
-        margin-left: -1px;
+        transform: rotate(180deg);
+        z-index: 1;
     }
 
+    /* Behind */
     75% {
-        margin-top: -1px;
-        margin-left: -1px;
+        z-index: 5;
+    }
+
+    /* Start coming forward */
+    100% {
+        transform: rotate(360deg);
+        z-index: 20;
+    }
+}
+
+@keyframes car-orient {
+
+    /* 0% - 49%: Moving Right (Clockwise top). Car faces Right. */
+    0% {
+        transform: translateX(-50%) rotate(0deg) scaleX(1);
+    }
+
+    45% {
+        transform: translateX(-50%) rotate(-180deg) scaleX(1);
+    }
+
+    /* FLIP POINT at 50% (Bottom) */
+    50% {
+        transform: translateX(-50%) rotate(-180deg) scaleX(-1);
+    }
+
+    /* 51% - 100%: Moving Left (Clockwise bottom). Car faces Left (Flipped). */
+    95% {
+        transform: translateX(-50%) rotate(-360deg) scaleX(-1);
+    }
+
+    100% {
+        transform: translateX(-50%) rotate(-360deg) scaleX(1);
     }
 }

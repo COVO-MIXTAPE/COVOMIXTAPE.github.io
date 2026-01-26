@@ -389,28 +389,20 @@ function createParticle(container) {
     const particle = document.createElement('div');
     particle.classList.add('lean-particle');
 
-    // Initial Position (Top Center - relative to container)
-    // Find the cover art to spawn above it
-    const coverEl = document.querySelector('.cover-art');
-    let startX = window.innerWidth / 2; // Fallback to center
+    // 1. DYNAMIC START POSITION (From Cup Rim)
+    const pourPoint = document.querySelector('.pour-point');
+    let startX, startY;
 
-    if (coverEl) {
-        const coverRect = coverEl.getBoundingClientRect();
-        startX = coverRect.left + (coverRect.width / 2) + (Math.random() * 60 - 30); // Center of cover + random spread
+    if (pourPoint) {
+        const rect = pourPoint.getBoundingClientRect();
+        // Spawning exactly at the visual element's position on screen
+        startX = rect.left + (Math.random() * 5); // Slight randomness
+        startY = rect.top + (Math.random() * 5);
     } else {
-        startX = window.innerWidth / 2 + (Math.random() * 40 - 20); // Fallback
+        // Fallback (only if HTML not updated yet)
+        startX = window.innerWidth / 2;
+        startY = 50;
     }
-
-    // Cup is at top: -40px during pour (cup container top)
-    // Cup body is 100px tall, when tilted at 100deg, the mouth/pour point is much higher
-    // Estimated pour point is around 10px from viewport top
-    const startY = -20; // Lowered spawn point slightly to better match cup mouth visual
-
-    // START X ADJUSTMENT:
-    // When cup rotates 100deg, mouth is to the left/right depending on rotation origin.
-    // Assuming rotate(100deg) moves mouth to the left.
-    // Let's adjust slightly left
-    // startX = startX - 20; 
 
     particle.style.left = startX + 'px';
     particle.style.top = startY + 'px';

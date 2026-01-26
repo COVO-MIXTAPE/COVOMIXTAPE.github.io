@@ -415,6 +415,18 @@ body.player-open::before {
     }
 }
 
+.pour-point {
+    position: absolute;
+    top: 5px;
+    /* Near the rim */
+    left: 5px;
+    /* Near the corner that tips */
+    width: 2px;
+    height: 2px;
+    visibility: hidden;
+    /* Invisible marker */
+}
+
 /* --- SLIME / LIQUID --- */
 
 /* --- SLIME / LIQUID (PARTICLE SYSTEM) --- */

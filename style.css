@@ -528,10 +528,11 @@ body.player-open::before {
 }
 
 /* Golden dice (second dice) */
+/* Golden dice (second dice) */
 .x-2 .face {
-    background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
-    border: 2px solid #DAA520;
-    box-shadow: 0 4px 8px rgba(218, 165, 32, 0.5);
+    background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%) !important;
+    border: 2px solid #DAA520 !important;
+    box-shadow: 0 4px 8px rgba(218, 165, 32, 0.5) !important;
 }
 
 /* Face transforms */

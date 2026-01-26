@@ -789,8 +789,8 @@ body.player-open::before {
 
 .palm {
     position: absolute;
-    bottom: -50px;
-    /* Start slightly below */
+    bottom: -10px;
+    /* Start slightly higher */
     width: 150px;
     /* Adjust size as needed */
     height: auto;

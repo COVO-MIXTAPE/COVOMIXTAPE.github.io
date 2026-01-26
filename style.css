@@ -527,6 +527,13 @@ body.player-open::before {
     /* Hide back faces when flipped */
 }
 
+/* Golden dice (second dice) */
+.x-2 .face {
+    background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+    border: 2px solid #DAA520;
+    box-shadow: 0 4px 8px rgba(218, 165, 32, 0.5);
+}
+
 /* Face transforms */
 .front {
     transform: rotateY(0deg) translateZ(40px);

@@ -41,21 +41,20 @@
             <div class="cover-art">
                 <img src="images/cover.jpg" alt="Covo Mixtape Cover" id="album-cover">
 
-            </div>
-
-            <!-- LEAN ANIMATION (Moved out of cover-art) -->
-            <div id="lean-overlay" class="lean-overlay hidden">
-                <div class="cup-container-top">
-                    <!-- Opaque white cup -->
-                    <div class="cup-body">
-                        <div class="cup-rim-stack"></div>
-                        <div class="cup-rim"></div>
-                        <div class="cup-cone"></div> <!-- The white conical body -->
-                        <div class="pour-point"></div>
+                <!-- LEAN ANIMATION (Restored to cover-art) -->
+                <div id="lean-overlay" class="lean-overlay hidden">
+                    <div class="cup-container-top">
+                        <!-- Opaque white cup -->
+                        <div class="cup-body">
+                            <div class="cup-rim-stack"></div>
+                            <div class="cup-rim"></div>
+                            <div class="cup-cone"></div>
+                            <div class="pour-point"></div>
+                        </div>
                     </div>
+                    <!-- Particle System Container -->
+                    <div id="lean-particles" class="slime-drops-container"></div>
                 </div>
-                <!-- Particle System Container (Populated by JS) -->
-                <div id="lean-particles" class="slime-drops-container"></div>
             </div>
             <!-- WII PARTY ANIMATION (Full Screen) -->
             <div id="wii-overlay" class="wii-overlay hidden">

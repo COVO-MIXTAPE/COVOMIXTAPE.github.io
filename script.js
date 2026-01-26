@@ -463,11 +463,11 @@ function updateLeanParticles() {
         p.y += p.vy;
 
         // Collision Detection (LOCAL COORDINATES)
-        // Floor level: 20 (relative to cover top Y=0).
-        // User requested "atterrare 1 cm sotto" (Lower -> More positive).
-        // Prev was -20. -20 + 40 = 20.
-        // This means it lands 20px BELOW the top edge (inside cover).
-        const floorLevel = 20;
+        // Floor level: -40 (relative to cover top Y=0).
+        // User said "atterra troppo in basso".
+        // Prev was 20. Before that -20.
+        // Let's go to -40 (Raising the floor = More negative).
+        const floorLevel = -40;
 
         // Check if hitting the floor from above
         if (p.y > floorLevel && p.y < floorLevel + 20 && p.vy > 0) {

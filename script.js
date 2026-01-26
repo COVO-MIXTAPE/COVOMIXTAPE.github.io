@@ -314,9 +314,9 @@ function startLeanParticles() {
     // Cup animation is 5 seconds total
     // Pouring happens from 20% to 80% = 1s to 4s
     const animationDuration = 5000; // 5 seconds
-    const pourStart = animationDuration * 0.20; // 1000ms (1s)
+    const pourStart = animationDuration * 0.15; // 750ms (Start slightly earlier during tilt)
     const pourEnd = animationDuration * 0.80;   // 4000ms (4s)
-    const pourDuration = pourEnd - pourStart;   // 3000ms (3s)
+    const pourDuration = pourEnd - pourStart;   // Adjust duration
 
     // Start spawning after pour begins
     setTimeout(() => {
@@ -394,7 +394,11 @@ function createParticle(container) {
 
             // Check intersection logic (simplified)
             // Particle is a point (approximated)
-            if (newTop > rect.top && newTop < rect.bottom &&
+            // LANDING HEIGHT ADJUSTMENT: "About 1 cm higher" (~40px)
+            // We check collision against a virtual box that is 40px higher than the cover
+            const virtualTop = rect.top - 40;
+
+            if (newTop > virtualTop && newTop < rect.bottom &&
                 newLeft > rect.left && newLeft < rect.right) {
 
                 // Collision Hit!
@@ -403,7 +407,7 @@ function createParticle(container) {
                 velocityX = (Math.random() * 10 - 5); // Splash sideways
 
                 // Teleport slightly out of collision to prevent sticking
-                newTop = rect.top - 5;
+                newTop = virtualTop - 5;
             }
         });
 

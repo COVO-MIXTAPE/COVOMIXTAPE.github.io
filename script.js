@@ -144,6 +144,10 @@ function loadTrack(index) {
         clearInterval(window.leanParticleInterval);
         window.leanParticleInterval = null;
     }
+    if (window.leanMasterInterval) {
+        clearInterval(window.leanMasterInterval);
+        window.leanMasterInterval = null;
+    }
     // Remove existing particles
     const particleContainer = document.getElementById('lean-particles');
     if (particleContainer) particleContainer.innerHTML = '';
@@ -317,32 +321,69 @@ function updateMediaSession(track) {
 // --- LEAN PARTICLE SYSTEM ---
 function startLeanParticles() {
     const container = document.getElementById('lean-particles');
-    if (!container) return;
+    const cupContainer = document.querySelector('.cup-container-top'); // Get cup container
+    if (!container || !cupContainer) return;
 
-    // Cup animation is 5 seconds total
+    // 1. CLEAR EXISTING INTERVALS
+    if (window.leanMasterInterval) {
+        clearInterval(window.leanMasterInterval);
+        window.leanMasterInterval = null;
+    }
+    // Also clear the internal pour interval if it's running (good practice)
+    if (window.leanParticleInterval) {
+        clearInterval(window.leanParticleInterval);
+        window.leanParticleInterval = null;
+    }
+
+    // 2. SYNC CSS ANIMATION (Force Reflow)
+    // We remove the animation -> force reflow -> add it back
+    // This resets the CSS time to 0.
+    const animationName = 'pour-cup-rotate'; // Must match CSS
+    cupContainer.style.animation = 'none';
+    container.offsetHeight; /* trigger reflow */
+    cupContainer.style.animation = `${animationName} 5s infinite`;
+
+
+    // 3. DEFINE POUR CYCLE LOGIC
+    // Cup animation is 5 seconds total (aligned with CSS)
     // Pouring happens from 20% to 80% = 1s to 4s
-    const animationDuration = 5000; // 5 seconds
-    const pourStart = animationDuration * 0.15; // 750ms (Start slightly earlier during tilt)
-    const pourEnd = animationDuration * 0.80;   // 4000ms (4s)
-    const pourDuration = pourEnd - pourStart;   // Adjust duration
+    const animationDuration = 5000;
+    const pourStart = 1000; // 20% of 5s
+    const pourDuration = 3000; // Durata versamento (approx 60% of 5s)
 
-    // Start spawning after pour begins
-    setTimeout(() => {
-        window.leanParticleInterval = setInterval(() => {
-            // Spawn multiple particles at once for "heavy rain" effect
-            for (let i = 0; i < 3; i++) {
-                createParticle(container);
-            }
-        }, 50); // Every 50ms during pour
-
-        // Stop spawning when pour ends
+    const runPourCycle = () => {
+        // Wait until pour starts (1s into the cycle)
         setTimeout(() => {
-            if (window.leanParticleInterval) {
-                clearInterval(window.leanParticleInterval);
-                window.leanParticleInterval = null;
-            }
-        }, pourDuration);
-    }, pourStart);
+            // Check if we are still in "Lean Mode" (user might have changed track)
+            if (!document.getElementById('lean-overlay') ||
+                document.getElementById('lean-overlay').classList.contains('hidden')) return;
+
+            // Start Pouring
+            window.leanParticleInterval = setInterval(() => {
+                for (let i = 0; i < 3; i++) {
+                    createParticle(container);
+                }
+            }, 50);
+
+            // Stop Pouring after duration (at 4s into the cycle)
+            setTimeout(() => {
+                if (window.leanParticleInterval) {
+                    clearInterval(window.leanParticleInterval);
+                    window.leanParticleInterval = null;
+                }
+            }, pourDuration);
+
+        }, pourStart);
+    };
+
+    // 4. START LOOPS
+    // Run immediately for the first cycle
+    runPourCycle();
+
+    // Repeat every 5 seconds
+    window.leanMasterInterval = setInterval(() => {
+        runPourCycle();
+    }, animationDuration);
 }
 
 function createParticle(container) {

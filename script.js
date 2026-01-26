@@ -416,17 +416,12 @@ function createParticle(container) {
     // Cup is relative to this container
 
     // Center of cover art (width 250 / 2 = 125)
-    // Random spread +/- 15px
-    let startX = 125 + (Math.random() * 30 - 15);
+    // USER REQUEST: "Centra orizzontalmente" -> Exact center or tiny spread
+    let startX = 125 + (Math.random() * 10 - 5);
 
-    // Cup mouth is at -40px relative to cover top (due to CSS animation)
-    let startY = -40;
-
-    // Pour Point override (if needed later, but simplified for now to match visual)
-    /* 
-       Note: The cup animation translates the cup up to -40px. 
-       Particles spawn at -40px to match the visual rim.
-    */
+    // Cup mouth is now at -80px relative to cover top (due to CSS animation change)
+    // USER REQUEST: "Alza il cup" -> CSS moved to -80px.
+    let startY = -80;
 
     particle.style.left = startX + 'px';
     particle.style.top = startY + 'px';

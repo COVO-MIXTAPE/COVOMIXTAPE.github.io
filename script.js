@@ -396,13 +396,12 @@ function createParticle(container) {
     if (pourPoint) {
         const rect = pourPoint.getBoundingClientRect();
         // Spawning exactly at the visual element's position on screen
-        // USER REQUEST: "centrala rispetto allo schermo" -> Force Center X
-        startX = (window.innerWidth / 2) + (Math.random() * 5 - 2.5);
+        // USER REQUEST: "1 cm a sinistra" -> -40px
+        startX = (window.innerWidth / 2) - 40 + (Math.random() * 5 - 2.5);
 
-        // USER REQUEST: "abbassa la lean di 0.5 cm"
-        // Lowering spawn point slightly more? Or just landing?
-        // Let's lower spawn Y as well to be safe.
-        startY = rect.top + 20 + (Math.random() * 5);
+        // USER REQUEST: "2 cm più in alto" 
+        // Current was rect.top + 20. Target is approx 80px higher (-60).
+        startY = rect.top - 60 + (Math.random() * 5);
     } else {
         // Fallback
         startX = window.innerWidth / 2;

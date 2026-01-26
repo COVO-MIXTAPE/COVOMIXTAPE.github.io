@@ -429,3 +429,17 @@ function createParticle(container) {
         }
     }, 20); // 50fps Physics
 }
+
+// --- INIT APP (Deep Link) ---
+const urlParams = new URLSearchParams(window.location.search);
+const sharedTrackId = urlParams.get('track');
+
+if (sharedTrackId) {
+    const trackIndex = tracks.findIndex(t => t.id === sharedTrackId);
+    if (trackIndex !== -1) {
+        // Delay slightly to ensure DOM is ready? (Usually fine at end of module)
+        // But we need to make sure interaction policies allow it? (Autoplay might fail without interaction)
+        // 'openPlayer' calls 'playAudio', which handles the promise catch.
+        openPlayer(trackIndex, true);
+    }
+}

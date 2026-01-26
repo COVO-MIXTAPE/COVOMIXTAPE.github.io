@@ -652,3 +652,60 @@ body.player-open::before {
         transform: rotateX(360deg) rotateY(720deg) rotateZ(360deg);
     }
 }
+
+/* --- FIAT 600 DRIFT ANIMATION --- */
+.fiat-drift-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 600px;
+    height: 600px;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 999;
+    /* Below text but above cover if possible, or just high up */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.fiat-drift-container.hidden {
+    display: none;
+}
+
+.fiat-car {
+    position: absolute;
+    width: 200px;
+    height: auto;
+    filter: drop-shadow(0 0 10px rgba(57, 255, 20, 0.5));
+    /* Neon glow */
+    animation: drift-orbit 4s linear infinite;
+}
+
+@keyframes drift-orbit {
+    0% {
+        transform: rotate(0deg) translateX(180px) rotate(0deg) scaleX(1);
+    }
+
+    25% {
+        transform: rotate(90deg) translateX(180px) rotate(-15deg) scaleX(1);
+        /* Slight tilt for drift drift angle */
+    }
+
+    50% {
+        transform: rotate(180deg) translateX(180px) rotate(0deg) scaleX(1);
+        /* Backwards? No, side view.*/
+    }
+
+    51% {
+        /* Flip for other side if needed, but easier to just orbit */
+    }
+
+    75% {
+        transform: rotate(270deg) translateX(180px) rotate(15deg) scaleX(1);
+    }
+
+    100% {
+        transform: rotate(360deg) translateX(180px) rotate(0deg) scaleX(1);
+    }
+}

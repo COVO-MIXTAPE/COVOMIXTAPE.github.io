@@ -164,6 +164,14 @@ function loadTrack(index) {
         if (wiiOverlay) wiiOverlay.classList.add('hidden');
     }
 
+    // Modalità Fiat 600 Drift (PP)
+    const fiatOverlay = document.getElementById('fiat-drift-overlay');
+    if (track.title === "PP") {
+        if (fiatOverlay) fiatOverlay.classList.remove('hidden');
+    } else {
+        if (fiatOverlay) fiatOverlay.classList.add('hidden');
+    }
+
     updateMediaSession(track);
 }
 

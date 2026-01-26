@@ -411,21 +411,22 @@ function createParticle(container) {
     particle.classList.add('lean-particle');
 
     // 1. DYNAMIC START POSITION
-    const pourPoint = document.querySelector('.pour-point');
-    let startX, startY;
+    // 1. DYNAMIC START POSITION (LOCAL COORDINATES)
+    // Container is now .cover-art (250x250)
+    // Cup is relative to this container
 
-    if (pourPoint) {
-        const rect = pourPoint.getBoundingClientRect();
-        // USER REQUEST: "1 cm a sinistra" -> -40px
-        startX = (window.innerWidth / 2) - 40 + (Math.random() * 5 - 2.5);
+    // Center of cover art (width 250 / 2 = 125)
+    // Random spread +/- 15px
+    let startX = 125 + (Math.random() * 30 - 15);
 
-        // USER REQUEST: "2 cm più in alto" 
-        // rect.top + 20 original base. -80 shift = -60 offset.
-        startY = rect.top - 60 + (Math.random() * 5);
-    } else {
-        startX = window.innerWidth / 2;
-        startY = 70;
-    }
+    // Cup mouth is at -40px relative to cover top (due to CSS animation)
+    let startY = -40;
+
+    // Pour Point override (if needed later, but simplified for now to match visual)
+    /* 
+       Note: The cup animation translates the cup up to -40px. 
+       Particles spawn at -40px to match the visual rim.
+    */
 
     particle.style.left = startX + 'px';
     particle.style.top = startY + 'px';

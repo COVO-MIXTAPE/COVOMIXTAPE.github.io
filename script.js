@@ -416,11 +416,12 @@ function createParticle(container) {
     // Cup is relative to this container
 
     // Center of cover art (width 250 / 2 = 125)
-    // USER REQUEST: "sposta a destra 0.5cm" (approx 20px). Prev was -75. Now -55.
-    let startX = 125 - 55 + (Math.random() * 4 - 2);
+    // USER REQUEST: "0.5 cm a sinistra" (approx 20px). Prev was -55. Now -75.
+    let startX = 125 - 75 + (Math.random() * 4 - 2);
 
-    // USER REQUEST: "alza cup 0.5cm" (-180) BUT "sposta lean in basso 0.5cm" (-70 + 20 = -50).
-    let startY = -50;
+    // USER REQUEST: "partire da 1 cm sopra" (Higher -> More negative).
+    // Prev was -50. -50 - 40 = -90.
+    let startY = -90;
 
     particle.style.left = startX + 'px';
     particle.style.top = startY + 'px';
@@ -463,12 +464,11 @@ function updateLeanParticles() {
         p.y += p.vy;
 
         // Collision Detection (LOCAL COORDINATES)
-        // Floor level: -20 (relative to cover top Y=0).
-        // This is 20px above the cover top.
-        // User said previous (-95) was "too high, same as start".
-        // Start is -110. -95 is only 15px fall.
-        // -20 allows 90px fall.
-        const floorLevel = -20;
+        // Floor level: 20 (relative to cover top Y=0).
+        // User requested "atterrare 1 cm sotto" (Lower -> More positive).
+        // Prev was -20. -20 + 40 = 20.
+        // This means it lands 20px BELOW the top edge (inside cover).
+        const floorLevel = 20;
 
         // Check if hitting the floor from above
         if (p.y > floorLevel && p.y < floorLevel + 20 && p.vy > 0) {

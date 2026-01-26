@@ -169,8 +169,7 @@ function loadTrack(index) {
     }
 
     // Modalità Fiat 600 Drift (PP)
-    // Always stop first to clear previous timeouts
-    stopFiatAnimation();
+    stopFiatAnimation(); // Clear logic
 
     if (track.title === "PP") {
         startFiatAnimation();
@@ -491,7 +490,7 @@ if (sharedTrackId) {
     }
 }
 
-// --- FIAT 600 ANIMATION (Linear Random) ---
+// --- FIAT 600 ANIMATION (Wandering Physics) ---
 function startFiatAnimation() {
     const container = document.getElementById('fiat-drift-overlay');
     const car = document.getElementById('fiat-car-img');
@@ -499,45 +498,78 @@ function startFiatAnimation() {
 
     container.classList.remove('hidden');
 
-    function drivePass() {
-        // 1. Randomize Properties
-        const startRight = Math.random() > 0.5; // True = Start from Right, False = Start from Left
-        const startTop = Math.random() * 80 + 10; // 10% to 90% vertical position
-        const speed = Math.random() * 2 + 2; // 2s to 4s duration
+    // Initial Position (Random)
+    let x = Math.random() * (window.innerWidth - 150);
+    let y = Math.random() * (window.innerHeight - 150);
 
-        // 2. Set Initial Position
-        car.style.top = startTop + '%';
-        car.style.animation = 'none'; // Reset
-        car.offsetHeight; // Force reflow
+    // Initial Velocity (Random Speed & Direction)
+    // Speed between 2 and 5 pixels per frame
+    let vx = (Math.random() * 3 + 2) * (Math.random() > 0.5 ? 1 : -1);
+    let vy = (Math.random() * 3 + 2) * (Math.random() > 0.5 ? 1 : -1);
 
-        // 3. Apply Animation Class
-        if (startRight) {
-            // Drive Left (Start at 100vw, End at -200px)
-            car.style.transform = 'scaleX(-1)'; // Face left
-            car.style.animation = `drive-left ${speed}s linear forwards`;
-        } else {
-            // Drive Right (Start at -200px, End at 100vw)
-            car.style.transform = 'scaleX(1)'; // Face right
-            car.style.animation = `drive-right ${speed}s linear forwards`;
+    function update() {
+        if (!window.fiatAnimationFrame) return;
+
+        // Apply Velocity
+        x += vx;
+        y += vy;
+
+        // Boundary Checks (Bounce)
+        const maxX = window.innerWidth - 150; // Car width approx
+        const maxY = window.innerHeight - 100; // Car height approx
+
+        let bouncedX = false;
+
+        if (x <= 0) {
+            x = 0;
+            vx = -vx; // Bounce Right
+            bouncedX = true;
+        } else if (x >= maxX) {
+            x = maxX;
+            vx = -vx; // Bounce Left
+            bouncedX = true;
         }
 
-        // 4. Schedule next pass
-        // Wait for animation (speed) + random delay
-        const delay = speed * 1000 + (Math.random() * 2000 + 1000); // 1s to 3s delay
-        window.fiatTimeout = setTimeout(drivePass, delay);
+        if (y <= 0) {
+            y = 0;
+            vy = -vy;
+        } else if (y >= maxY) {
+            y = maxY;
+            vy = -vy;
+        }
+
+        // Apply visual Flip based on direction
+        // If moving Right (vx > 0) -> Standard (scaleX(1))
+        // If moving Left (vx < 0) -> Mirrored (scaleX(-1))
+        // NOTE: User said it was backwards. Try inverting natural state?
+        // Let's assume default image faces LEFT.
+        // If vx > 0 (Right), needs scaleX(-1).
+        // If vx < 0 (Left), needs scaleX(1).
+        // Trial matches User Request: "va al contrario in entrambe le direzioni" -> Simply INVERT current logic.
+
+        if (vx > 0) {
+            car.style.transform = 'scaleX(-1)'; // Moving Right, Face Right
+        } else {
+            car.style.transform = 'scaleX(1)'; // Moving Left, Face Left
+        }
+
+        // Render
+        car.style.left = x + 'px';
+        car.style.top = y + 'px';
+
+        window.fiatAnimationFrame = requestAnimationFrame(update);
     }
 
-    // Start first pass immediately
-    drivePass();
+    // Start Loop
+    window.fiatAnimationFrame = requestAnimationFrame(update);
 }
 
 function stopFiatAnimation() {
     const container = document.getElementById('fiat-drift-overlay');
     if (container) container.classList.add('hidden');
 
-    // Clear loops
-    if (window.fiatTimeout) {
-        clearTimeout(window.fiatTimeout);
-        window.fiatTimeout = null;
+    if (window.fiatAnimationFrame) {
+        cancelAnimationFrame(window.fiatAnimationFrame);
+        window.fiatAnimationFrame = null;
     }
 }

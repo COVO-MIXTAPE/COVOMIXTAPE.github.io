@@ -672,7 +672,7 @@ body.player-open::before {
 }
 
 /* --- FIAT 600 DRIFT ANIMATION --- */
-/* --- FIAT 600 DRIFT ANIMATION (Linear Random) --- */
+/* --- FIAT 600 DRIFT ANIMATION (Physics) --- */
 .fiat-drift-container {
     position: fixed;
     /* Fixed to viewport */
@@ -693,43 +693,9 @@ body.player-open::before {
 .fiat-car {
     position: absolute;
     width: 150px;
-    /* Slightly larger */
     height: auto;
-    /* Initial state off-screen */
-    left: -200px;
-    transition: transform 0.1s;
-    /* smooth flip */
-    will-change: transform, left;
-}
-
-/* We will animate 'left' or 'transform' via JS for randomness, 
-   or use a generic class that JS appends */
-@keyframes drive-right {
-    from {
-        left: -200px;
-    }
-
-    to {
-        left: 100vw;
-    }
-}
-
-@keyframes drive-left {
-    from {
-        left: 100vw;
-    }
-
-    to {
-        left: -200px;
-    }
-}
-
-.drive-anim-right {
-    animation: drive-right 4s linear forwards;
-}
-
-.drive-anim-left {
-    animation: drive-left 4s linear forwards;
+    /* Position controlled by JS */
+    will-change: transform, left, top;
 }
 
 /* --- PALMS ANIMATION (U SAE) --- */

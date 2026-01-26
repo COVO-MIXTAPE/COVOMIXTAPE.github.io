@@ -416,15 +416,12 @@ function createParticle(container) {
     // Cup is relative to this container
 
     // Center of cover art (width 250 / 2 = 125)
-    // USER REQUEST: "allinea la lean al cup"
-    // Cup is rotated 100deg to the LEFT. The mouth is roughly to the left of center.
-    // Cup width ~70px. Height ~100px.
-    // Anchor is top-center.
-    // Rotated 100deg: Mouth (top) moves Left and slightly Down.
-    // Estimate: Left ~50px, Down ~10px?
+    // USER REQUEST: "la lean andava meglio prima" -> Center X again
+    let startX = 125 + (Math.random() * 10 - 5);
 
-    let startX = 125 - 45 + (Math.random() * 6 - 3); // Shift Left to match mouth
-    let startY = -70; // Slightly lower than -80 anchor
+    // Cup mouth is now at -120px relative to cover top
+    // USER REQUEST: "devi alzare il cup" -> CSS moved to -120px.
+    let startY = -110;
 
     particle.style.left = startX + 'px';
     particle.style.top = startY + 'px';
@@ -452,10 +449,9 @@ function createParticle(container) {
 
 function updateLeanParticles() {
     const gravity = 0.5;
-    const coverEl = document.querySelector('.cover-art');
-    let coverRect = null;
-
-    if (coverEl) coverRect = coverEl.getBoundingClientRect();
+    // Container is .cover-art (250x250 usually)
+    const coverWidth = 250;
+    const coverHeight = 250;
 
     // Iterate backwards to allow safe removal
     for (let i = activeLeanParticles.length - 1; i >= 0; i--) {
@@ -466,42 +462,45 @@ function updateLeanParticles() {
         p.x += p.vx;
         p.y += p.vy;
 
-        // Collision Detection
-        if (coverRect) {
-            // LANDING HEIGHT ADJUSTMENT: "About 1 cm higher" was -80.
-            // USER REQUEST: "abbassa la lean di 0.5 cm" -> -60.
-            const virtualTop = coverRect.top - 60;
+        // Collision Detection (LOCAL COORDINATES)
+        // Floor level: -95 (relative to cover top Y=0)
+        // This means it bounces 95px ABOVE the cover top.
+        const floorLevel = -95;
 
-            if (p.y > virtualTop && p.y < coverRect.bottom &&
-                p.x > coverRect.left && p.x < coverRect.right) {
-
+        // Check if hitting the floor from above
+        if (p.y > floorLevel && p.y < floorLevel + 20 && p.vy > 0) {
+            // Check horizontal bounds (roughly within cover width)
+            if (p.x > 0 && p.x < coverWidth) {
                 // Bounce
-                p.vy = -p.vy * 0.6;
-                p.vx = (Math.random() * 10 - 5);
-                p.y = virtualTop - 5;
+                p.vy = -p.vy * 0.5; // Dampen
+                p.vx = (Math.random() * 4 - 2); // Spread
+                p.y = floorLevel - 1; // Reset position to avoid sticking
+
+                // Apply friction
+                p.vx *= 0.9;
             }
         }
 
         // Render
         p.element.style.transform = `translate(${p.x}px, ${p.y}px)`;
-        // Using transform is better for performance than top/left, but we set initial top/left.
-        // To strictly use transform, we should zero top/left or subtract.
-        // For simplicity with previous mixed logic, we can just update top/left:
+        // Also update standard props if mixed usage persists, but transform is primary
         p.element.style.top = p.y + 'px';
         p.element.style.left = p.x + 'px';
 
-
         // Cleanup
-        if (p.y > window.innerHeight) {
+        // Kill if falls way below container (e.g. 500px down)
+        if (p.y > coverHeight + 200) {
             if (p.element.parentNode) p.element.parentNode.removeChild(p.element);
             activeLeanParticles.splice(i, 1);
         }
     }
 
-    if (activeLeanParticles.length > 0 || document.getElementById('lean-overlay')) {
+    if (activeLeanParticles.length > 0 || (document.getElementById('lean-overlay') && !document.getElementById('lean-overlay').classList.contains('hidden'))) {
         leanAnimationFrame = requestAnimationFrame(updateLeanParticles);
     }
 }
+
+
 
 // --- INIT APP (Deep Link) ---
 const urlParams = new URLSearchParams(window.location.search);

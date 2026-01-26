@@ -416,12 +416,13 @@ function createParticle(container) {
     // Cup is relative to this container
 
     // Center of cover art (width 250 / 2 = 125)
-    // USER REQUEST: "dovevi spostare a sinistra non a destra" -> Shift LEFT.
-    // Confirmed: Cup rotated 100deg. Mouth is to the LEFT.
-    let startX = 125 - 35 + (Math.random() * 4 - 2);
+    // USER REQUEST: "sposta a sinistra 1cm" (approx 40px). Prev was -35. Now -75.
+    let startX = 125 - 75 + (Math.random() * 4 - 2);
 
-    // Cup mouth is now at -120px relative to cover top
-    let startY = -110;
+    // USER REQUEST: "alza cup 1cm" (CSS -160) BUT "sposta lean in basso 1cm" (-110 + 40 = -70).
+    // This effectively lowers the spawn relative to the NEW cup height, or maybe relative to prev.
+    // Setting to -70.
+    let startY = -70;
 
     particle.style.left = startX + 'px';
     particle.style.top = startY + 'px';
@@ -443,7 +444,8 @@ function createParticle(container) {
         x: startX,
         y: startY,
         vx: velocityX,
-        vy: velocityY
+        vy: velocityY,
+        createdAt: Date.now()
     });
 }
 
@@ -491,8 +493,9 @@ function updateLeanParticles() {
         p.element.style.left = p.x + 'px';
 
         // Cleanup
-        // Kill if falls way below container (e.g. 500px down)
-        if (p.y > coverHeight + 200) {
+        // Kill if falls way below container OR older than 10 seconds
+        const now = Date.now();
+        if (p.y > coverHeight + 200 || (now - p.createdAt > 10000)) {
             if (p.element.parentNode) p.element.parentNode.removeChild(p.element);
             activeLeanParticles.splice(i, 1);
         }

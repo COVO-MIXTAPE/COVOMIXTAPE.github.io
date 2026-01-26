@@ -172,6 +172,14 @@ function loadTrack(index) {
         if (fiatOverlay) fiatOverlay.classList.add('hidden');
     }
 
+    // Modalità Palms (U SAE)
+    const palmsOverlay = document.getElementById('palms-overlay');
+    if (track.title.includes("SAE")) {
+        if (palmsOverlay) palmsOverlay.classList.remove('hidden');
+    } else {
+        if (palmsOverlay) palmsOverlay.classList.add('hidden');
+    }
+
     updateMediaSession(track);
 }
 

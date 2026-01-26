@@ -484,17 +484,21 @@ body.player-open::before {
     z-index: 1004;
     left: 10%;
     /* Start at 10% from left */
-    top: 10%;
+    top: 0;
 }
 
 .x-2 {
     z-index: 1005;
     left: 60%;
     /* Start at 60% from left */
-    top: 50%;
+    top: 0;
 }
 
 .dice-wrapper-y {
+    position: absolute;
+    /* Enable 'top' animation */
+    top: 0;
+    left: 0;
     width: 100%;
     height: 100%;
     transform-style: preserve-3d;
@@ -615,18 +619,22 @@ body.player-open::before {
 /* Bounce Animations (unchanged logic) */
 .x-1 {
     animation: bounce-x 4.1s linear infinite alternate;
+    animation-delay: -1.2s;
 }
 
 .y-1 {
     animation: bounce-y 3.3s linear infinite alternate;
+    animation-delay: -2.5s;
 }
 
 .x-2 {
     animation: bounce-x 5.2s linear infinite alternate;
+    animation-delay: -3.7s;
 }
 
 .y-2 {
     animation: bounce-y 4.7s linear infinite alternate;
+    animation-delay: -0.5s;
 }
 
 
@@ -684,9 +692,11 @@ body.player-open::before {
 
 .fiat-orbit-wrapper {
     position: absolute;
-    width: 90vw;
+    width: 120vw;
+    /* wider for oval shape */
     /* Slightly larger orbit to clear cover */
-    height: 90vw;
+    height: 70vw;
+    /* shorter height for oval */
     border-radius: 50%;
     max-width: 400px;
     max-height: 400px;
@@ -757,5 +767,65 @@ body.player-open::before {
     /* Torna alla posizione iniziale */
     100% {
         transform: translateX(-50%) scaleX(1);
+    }
+}
+
+/* --- PALMS ANIMATION (U SAE) --- */
+.palms-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 10;
+    /* Behind cover/controls if needed, or adjust */
+    overflow: hidden;
+}
+
+.palms-container.hidden {
+    display: none;
+}
+
+.palm {
+    position: absolute;
+    bottom: -50px;
+    /* Start slightly below */
+    width: 150px;
+    /* Adjust size as needed */
+    height: auto;
+    transform-origin: bottom center;
+}
+
+.palm-left {
+    left: -30px;
+    transform: rotate(10deg);
+    animation: sway-left 3s ease-in-out infinite alternate;
+}
+
+.palm-right {
+    right: -30px;
+    transform: scaleX(-1) rotate(10deg);
+    /* Mirror image */
+    animation: sway-right 3s ease-in-out infinite alternate;
+}
+
+@keyframes sway-left {
+    0% {
+        transform: rotate(5deg);
+    }
+
+    100% {
+        transform: rotate(25deg);
+    }
+}
+
+@keyframes sway-right {
+    0% {
+        transform: scaleX(-1) rotate(5deg);
+    }
+
+    100% {
+        transform: scaleX(-1) rotate(25deg);
     }
 }

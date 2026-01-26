@@ -658,54 +658,81 @@ body.player-open::before {
     position: absolute;
     top: 50%;
     left: 50%;
-    width: 600px;
-    height: 600px;
+    width: 100%;
+    height: 100%;
     transform: translate(-50%, -50%);
     pointer-events: none;
-    z-index: 999;
-    /* Below text but above cover if possible, or just high up */
+    z-index: 2000;
     display: flex;
     justify-content: center;
     align-items: center;
+    overflow: visible;
 }
 
 .fiat-drift-container.hidden {
     display: none;
 }
 
-.fiat-car {
+.fiat-orbit-wrapper {
     position: absolute;
-    width: 200px;
-    height: auto;
-    filter: drop-shadow(0 0 10px rgba(57, 255, 20, 0.5));
-    /* Neon glow */
-    animation: drift-orbit 4s linear infinite;
+    width: 400px;
+    /* Diameter of orbit */
+    height: 400px;
+    animation: orbit-spin 3s linear infinite;
 }
 
-@keyframes drift-orbit {
+.fiat-car {
+    position: absolute;
+    top: -50px;
+    /* Offset from center of wrapper to edge */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 150px;
+    height: auto;
+    filter: drop-shadow(0 0 10px rgba(57, 255, 20, 0.5));
+    animation: car-counter-spin 3s linear infinite, car-shake 0.1s ease-in-out infinite;
+}
+
+@keyframes orbit-spin {
     0% {
-        transform: rotate(0deg) translateX(180px) rotate(0deg) scaleX(1);
-    }
-
-    25% {
-        transform: rotate(90deg) translateX(180px) rotate(-15deg) scaleX(1);
-        /* Slight tilt for drift drift angle */
-    }
-
-    50% {
-        transform: rotate(180deg) translateX(180px) rotate(0deg) scaleX(1);
-        /* Backwards? No, side view.*/
-    }
-
-    51% {
-        /* Flip for other side if needed, but easier to just orbit */
-    }
-
-    75% {
-        transform: rotate(270deg) translateX(180px) rotate(15deg) scaleX(1);
+        transform: rotate(0deg);
     }
 
     100% {
-        transform: rotate(360deg) translateX(180px) rotate(0deg) scaleX(1);
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes car-counter-spin {
+    0% {
+        transform: translateX(-50%) rotate(0deg);
+    }
+
+    100% {
+        transform: translateX(-50%) rotate(-360deg);
+    }
+}
+
+@keyframes car-shake {
+
+    0%,
+    100% {
+        margin-top: 0;
+        margin-left: 0;
+    }
+
+    25% {
+        margin-top: -2px;
+        margin-left: 2px;
+    }
+
+    50% {
+        margin-top: 2px;
+        margin-left: -2px;
+    }
+
+    75% {
+        margin-top: -2px;
+        margin-left: -2px;
     }
 }

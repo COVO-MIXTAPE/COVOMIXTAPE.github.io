@@ -672,113 +672,64 @@ body.player-open::before {
 }
 
 /* --- FIAT 600 DRIFT ANIMATION --- */
-/* --- FIAT 600 DRIFT ANIMATION --- */
+/* --- FIAT 600 DRIFT ANIMATION (Linear Random) --- */
 .fiat-drift-container {
-    position: absolute;
-    top: 50%;
-    left: 50%;
+    position: fixed;
+    /* Fixed to viewport */
+    top: 0;
+    left: 0;
     width: 100%;
     height: 100%;
-    transform: translate(-50%, -50%);
     pointer-events: none;
-    z-index: 0;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    overflow: visible;
+    z-index: 1005;
+    /* High z-index */
+    overflow: hidden;
 }
 
 .fiat-drift-container.hidden {
     display: none;
 }
 
-.fiat-orbit-wrapper {
-    position: absolute;
-    width: 120vw;
-    /* wider for oval shape */
-    /* Slightly larger orbit to clear cover */
-    height: 120px;
-    /* shorter height for oval */
-    border-radius: 50%;
-    max-width: 400px;
-    max-height: 400px;
-    animation: orbit-spin 4s linear infinite;
-    /* slightly higher z-index to be above potential other elements, but controlled by orbit-spin */
-    z-index: 20;
-}
-
 .fiat-car {
     position: absolute;
-    top: -50px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 120px;
+    width: 150px;
+    /* Slightly larger */
     height: auto;
-    animation: car-orient 4s linear infinite;
+    /* Initial state off-screen */
+    left: -200px;
+    transition: transform 0.1s;
+    /* smooth flip */
+    will-change: transform, left;
 }
 
-/* Orbit spins and toggles z-index to go behind cover */
-@keyframes orbit-spin {
-    0% {
-        transform: rotate(0deg);
-        z-index: 20;
-        /* In front of cover */
+/* We will animate 'left' or 'transform' via JS for randomness, 
+   or use a generic class that JS appends */
+@keyframes drive-right {
+    from {
+        left: -200px;
     }
 
-    25% {
-        z-index: 5;
-        /* Behind cover (since cover is 10) */
-    }
-
-    /* Start going behind - keep it low */
-    50% {
-        transform: rotate(180deg);
-        z-index: 5;
-        /* Behind cover */
-    }
-
-    /* Still behind */
-    75% {
-        z-index: 5;
-        /* Behind cover */
-    }
-
-    /* Start coming forward */
-    90% {
-        z-index: 20;
-        /* Switch back to front */
-    }
-
-    100% {
-        transform: rotate(360deg);
-        z-index: 20;
+    to {
+        left: 100vw;
     }
 }
 
-@keyframes car-orient {
-
-    /* Prima metà dell'orbita: macchina rivolta a destra */
-    0% {
-        transform: translateX(-50%) scaleX(1);
+@keyframes drive-left {
+    from {
+        left: 100vw;
     }
 
-    49% {
-        transform: translateX(-50%) scaleX(1);
+    to {
+        left: -200px;
     }
+}
 
-    /* Seconda metà dell'orbita: macchina specchiata (rivolta a sinistra) */
-    50% {
-        transform: translateX(-50%) scaleX(-1);
-    }
+.drive-anim-right {
+    animation: drive-right 4s linear forwards;
+}
 
-    99% {
-        transform: translateX(-50%) scaleX(-1);
-    }
-
-    /* Torna alla posizione iniziale */
-    100% {
-        transform: translateX(-50%) scaleX(1);
-    }
+.drive-anim-left {
+    animation: drive-left 4s linear forwards;
 }
 
 /* --- PALMS ANIMATION (U SAE) --- */

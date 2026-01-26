@@ -169,11 +169,11 @@ function loadTrack(index) {
     }
 
     // Modalità Fiat 600 Drift (PP)
-    const fiatOverlay = document.getElementById('fiat-drift-overlay');
+    // Always stop first to clear previous timeouts
+    stopFiatAnimation();
+
     if (track.title === "PP") {
-        if (fiatOverlay) fiatOverlay.classList.remove('hidden');
-    } else {
-        if (fiatOverlay) fiatOverlay.classList.add('hidden');
+        startFiatAnimation();
     }
 
     // Modalità Palms (U SAE)
@@ -405,7 +405,13 @@ function createParticle(container) {
     // Cup is at top: -40px during pour (cup container top)
     // Cup body is 100px tall, when tilted at 100deg, the mouth/pour point is much higher
     // Estimated pour point is around 10px from viewport top
-    const startY = -40; // Spawn from cup mouth (raised very high)
+    const startY = -20; // Lowered spawn point slightly to better match cup mouth visual
+
+    // START X ADJUSTMENT:
+    // When cup rotates 100deg, mouth is to the left/right depending on rotation origin.
+    // Assuming rotate(100deg) moves mouth to the left.
+    // Let's adjust slightly left
+    // startX = startX - 20; 
 
     particle.style.left = startX + 'px';
     particle.style.top = startY + 'px';
@@ -443,9 +449,9 @@ function createParticle(container) {
 
             // Check intersection logic (simplified)
             // Particle is a point (approximated)
-            // LANDING HEIGHT ADJUSTMENT: "About 1 cm higher" (~40px)
-            // We check collision against a virtual box that is 40px higher than the cover
-            const virtualTop = rect.top - 40;
+            // LANDING HEIGHT ADJUSTMENT: "About 1 cm higher"
+            // Increased from 40 to 80 to simulate landing higher (on "top" of imaginary object)
+            const virtualTop = rect.top - 80;
 
             if (newTop > virtualTop && newTop < rect.bottom &&
                 newLeft > rect.left && newLeft < rect.right) {
@@ -482,5 +488,56 @@ if (sharedTrackId) {
         // But we need to make sure interaction policies allow it? (Autoplay might fail without interaction)
         // 'openPlayer' calls 'playAudio', which handles the promise catch.
         openPlayer(trackIndex, true);
+    }
+}
+
+// --- FIAT 600 ANIMATION (Linear Random) ---
+function startFiatAnimation() {
+    const container = document.getElementById('fiat-drift-overlay');
+    const car = document.getElementById('fiat-car-img');
+    if (!container || !car) return;
+
+    container.classList.remove('hidden');
+
+    function drivePass() {
+        // 1. Randomize Properties
+        const startRight = Math.random() > 0.5; // True = Start from Right, False = Start from Left
+        const startTop = Math.random() * 80 + 10; // 10% to 90% vertical position
+        const speed = Math.random() * 2 + 2; // 2s to 4s duration
+
+        // 2. Set Initial Position
+        car.style.top = startTop + '%';
+        car.style.animation = 'none'; // Reset
+        car.offsetHeight; // Force reflow
+
+        // 3. Apply Animation Class
+        if (startRight) {
+            // Drive Left (Start at 100vw, End at -200px)
+            car.style.transform = 'scaleX(-1)'; // Face left
+            car.style.animation = `drive-left ${speed}s linear forwards`;
+        } else {
+            // Drive Right (Start at -200px, End at 100vw)
+            car.style.transform = 'scaleX(1)'; // Face right
+            car.style.animation = `drive-right ${speed}s linear forwards`;
+        }
+
+        // 4. Schedule next pass
+        // Wait for animation (speed) + random delay
+        const delay = speed * 1000 + (Math.random() * 2000 + 1000); // 1s to 3s delay
+        window.fiatTimeout = setTimeout(drivePass, delay);
+    }
+
+    // Start first pass immediately
+    drivePass();
+}
+
+function stopFiatAnimation() {
+    const container = document.getElementById('fiat-drift-overlay');
+    if (container) container.classList.add('hidden');
+
+    // Clear loops
+    if (window.fiatTimeout) {
+        clearTimeout(window.fiatTimeout);
+        window.fiatTimeout = null;
     }
 }

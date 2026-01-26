@@ -416,11 +416,11 @@ function createParticle(container) {
     // Cup is relative to this container
 
     // Center of cover art (width 250 / 2 = 125)
-    // USER REQUEST: "la lean andava meglio prima" -> Center X again
-    let startX = 125 + (Math.random() * 10 - 5);
+    // USER REQUEST: "dovevi spostare a sinistra non a destra" -> Shift LEFT.
+    // Confirmed: Cup rotated 100deg. Mouth is to the LEFT.
+    let startX = 125 - 35 + (Math.random() * 4 - 2);
 
     // Cup mouth is now at -120px relative to cover top
-    // USER REQUEST: "devi alzare il cup" -> CSS moved to -120px.
     let startY = -110;
 
     particle.style.left = startX + 'px';
@@ -463,9 +463,12 @@ function updateLeanParticles() {
         p.y += p.vy;
 
         // Collision Detection (LOCAL COORDINATES)
-        // Floor level: -95 (relative to cover top Y=0)
-        // This means it bounces 95px ABOVE the cover top.
-        const floorLevel = -95;
+        // Floor level: -20 (relative to cover top Y=0).
+        // This is 20px above the cover top.
+        // User said previous (-95) was "too high, same as start".
+        // Start is -110. -95 is only 15px fall.
+        // -20 allows 90px fall.
+        const floorLevel = -20;
 
         // Check if hitting the floor from above
         if (p.y > floorLevel && p.y < floorLevel + 20 && p.vy > 0) {

@@ -104,7 +104,13 @@ body.player-open::before {
     font-size: 1.8rem;
     margin: 25px 0;
     cursor: pointer;
-    text-shadow: 0 0 8px var(--neon-green);
+    /* Sharper glow: tight shadow + wider soft glow + text rendering fix */
+    text-shadow: 0 0 3px var(--neon-green), 0 0 10px var(--neon-green);
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    white-space: nowrap;
+    /* Prevent wrapping issues contributing to layout mess on mobile */
+    overflow: visible;
     transition: transform 0.2s;
     display: block;
     border: none;
@@ -184,7 +190,8 @@ body.player-open::before {
 .neon-text {
     font-size: 2rem;
     margin-bottom: 5px;
-    text-shadow: 0 0 10px var(--neon-green);
+    text-shadow: 0 0 3px var(--neon-green), 0 0 12px var(--neon-green);
+    text-rendering: optimizeLegibility;
 }
 
 .artist-text {
@@ -357,27 +364,54 @@ body.player-open::before {
 }
 
 .cup-body {
+    position: relative;
     width: 70px;
     height: 100px;
-    background: #FFFFFF;
-    border: 1px solid #ddd;
-    border-radius: 5px 5px 30px 30px;
-    box-shadow: -5px 5px 15px rgba(0, 0, 0, 0.3);
-    position: relative;
+    /* Container only, no visual box */
 }
 
-/* Double cup detailing */
-.cup-body::after {
-    content: "";
+/* The conical white paper cup body */
+.cup-cone {
     position: absolute;
-    bottom: -5px;
-    left: -2px;
-    width: 74px;
-    height: 30px;
-    background: #f0f0f0;
-    border-radius: 5px 5px 35px 35px;
-    z-index: -1;
-    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #FFFFFF;
+    /* Conical shape using clip-path: top is wide (0-100%), bottom is narrower (15%-85%) */
+    clip-path: polygon(0 0, 100% 0, 85% 100%, 15% 100%);
+    box-shadow: inset -5px 0 10px rgba(0, 0, 0, 0.1);
+    /* Subtle shading */
+    z-index: 1;
+}
+
+/* Rims - The "Double Cup" Effect */
+.cup-rim,
+.cup-rim-stack {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 76px;
+    /* Slightly wider than body */
+    height: 8px;
+    background: #FFFFFF;
+    border-radius: 4px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Top Rim */
+.cup-rim {
+    top: -4px;
+    z-index: 3;
+}
+
+/* Bottom Stacked Rim (Double Cup) */
+.cup-rim-stack {
+    top: 2px;
+    /* Visible just below the first one */
+    z-index: 2;
+    background: #f2f2f2;
+    /* Slightly darker to distinguish */
 }
 
 

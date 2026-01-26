@@ -323,53 +323,61 @@ function updateMediaSession(track) {
 }
 
 // --- LEAN PARTICLE SYSTEM ---
+let activeLeanParticles = [];
+let leanAnimationFrame = null;
+
 function startLeanParticles() {
     const container = document.getElementById('lean-particles');
     const cupContainer = document.querySelector('.cup-container-top'); // Get cup container
     if (!container || !cupContainer) return;
 
-    // 1. CLEAR EXISTING INTERVALS
+    // 1. CLEAR EXISTING SYSTEM
     if (window.leanMasterInterval) {
         clearInterval(window.leanMasterInterval);
         window.leanMasterInterval = null;
     }
-    // Also clear the internal pour interval if it's running (good practice)
     if (window.leanParticleInterval) {
         clearInterval(window.leanParticleInterval);
         window.leanParticleInterval = null;
     }
+    if (leanAnimationFrame) {
+        cancelAnimationFrame(leanAnimationFrame);
+        leanAnimationFrame = null;
+    }
+
+    // Clear array and DOM
+    activeLeanParticles = [];
+    container.innerHTML = '';
 
     // 2. SYNC CSS ANIMATION (Force Reflow)
-    // We remove the animation -> force reflow -> add it back
-    // This resets the CSS time to 0.
-    const animationName = 'pour-cup-rotate'; // Must match CSS
+    const animationName = 'pour-cup-rotate';
     cupContainer.style.animation = 'none';
     container.offsetHeight; /* trigger reflow */
     cupContainer.style.animation = `${animationName} 5s infinite`;
 
 
-    // 3. DEFINE POUR CYCLE LOGIC
-    // Cup animation is 5 seconds total (aligned with CSS)
-    // Pouring happens from 20% to 80% = 1s to 4s
+    // 3. START RENDER LOOP (Single Loop for all particles)
+    updateLeanParticles();
+
+    // 4. DEFINE POUR CYCLE LOGIC
     const animationDuration = 5000;
     const pourStart = 1000; // 20% of 5s
-    const pourDuration = 3000; // Durata versamento (approx 60% of 5s)
+    const pourDuration = 3000; // (approx 60% of 5s)
 
     const runPourCycle = () => {
-        // Wait until pour starts (1s into the cycle)
         setTimeout(() => {
-            // Check if we are still in "Lean Mode" (user might have changed track)
+            // Check if we are still in "Lean Mode"
             if (!document.getElementById('lean-overlay') ||
                 document.getElementById('lean-overlay').classList.contains('hidden')) return;
 
-            // Start Pouring
+            // Start Spawning
             window.leanParticleInterval = setInterval(() => {
                 for (let i = 0; i < 3; i++) {
                     createParticle(container);
                 }
             }, 50);
 
-            // Stop Pouring after duration (at 4s into the cycle)
+            // Stop Spawning
             setTimeout(() => {
                 if (window.leanParticleInterval) {
                     clearInterval(window.leanParticleInterval);
@@ -380,35 +388,41 @@ function startLeanParticles() {
         }, pourStart);
     };
 
-    // 4. START LOOPS
-    // Run immediately for the first cycle
+    // 5. START LOGIC LOOPS
     runPourCycle();
-
-    // Repeat every 5 seconds
     window.leanMasterInterval = setInterval(() => {
         runPourCycle();
     }, animationDuration);
+}
+
+function stopLeanParticles() {
+    if (window.leanMasterInterval) clearInterval(window.leanMasterInterval);
+    if (window.leanParticleInterval) clearInterval(window.leanParticleInterval);
+    if (leanAnimationFrame) cancelAnimationFrame(leanAnimationFrame);
+    activeLeanParticles = [];
+
+    // Clean DOM
+    const container = document.getElementById('lean-particles');
+    if (container) container.innerHTML = '';
 }
 
 function createParticle(container) {
     const particle = document.createElement('div');
     particle.classList.add('lean-particle');
 
-    // 1. DYNAMIC START POSITION (From Cup Rim)
+    // 1. DYNAMIC START POSITION
     const pourPoint = document.querySelector('.pour-point');
     let startX, startY;
 
     if (pourPoint) {
         const rect = pourPoint.getBoundingClientRect();
-        // Spawning exactly at the visual element's position on screen
         // USER REQUEST: "1 cm a sinistra" -> -40px
         startX = (window.innerWidth / 2) - 40 + (Math.random() * 5 - 2.5);
 
         // USER REQUEST: "2 cm più in alto" 
-        // Current was rect.top + 20. Target is approx 80px higher (-60).
+        // rect.top + 20 original base. -80 shift = -60 offset.
         startY = rect.top - 60 + (Math.random() * 5);
     } else {
-        // Fallback
         startX = window.innerWidth / 2;
         startY = 70;
     }
@@ -417,65 +431,77 @@ function createParticle(container) {
     particle.style.top = startY + 'px';
 
     // Random Size
-    const size = Math.random() * 5 + 3; // 3px to 8px
+    const size = Math.random() * 5 + 3;
     particle.style.width = size + 'px';
     particle.style.height = size + 'px';
 
     container.appendChild(particle);
 
-    // Physics
-    let velocityX = (Math.random() * 2 - 1); // Drift L/R
-    let velocityY = Math.random() * 2 + 2; // Initial fall speed
-    let gravity = 0.5; // Acceleration
+    // Initial Velocity
+    const velocityX = (Math.random() * 2 - 1); // Drift L/R
+    const velocityY = Math.random() * 2 + 2; // Initial fall speed
 
-    const loop = setInterval(() => {
-        // Update Position
-        velocityY += gravity;
+    // Add to Active Array
+    activeLeanParticles.push({
+        element: particle,
+        x: startX,
+        y: startY,
+        vx: velocityX,
+        vy: velocityY
+    });
+}
 
-        const currentTop = parseFloat(particle.style.top);
-        const currentLeft = parseFloat(particle.style.left);
+function updateLeanParticles() {
+    const gravity = 0.5;
+    const coverEl = document.querySelector('.cover-art');
+    let coverRect = null;
 
-        let newTop = currentTop + velocityY;
-        let newLeft = currentLeft + velocityX;
+    if (coverEl) coverRect = coverEl.getBoundingClientRect();
 
-        // Collision Detection targets
-        // const titleEl = document.getElementById('current-title'); // CHANGED: Ignore Title
-        const coverEl = document.querySelector('.cover-art');
-        const obstacles = [coverEl]; // Only Cover Art
+    // Iterate backwards to allow safe removal
+    for (let i = activeLeanParticles.length - 1; i >= 0; i--) {
+        const p = activeLeanParticles[i];
 
-        obstacles.forEach(obs => {
-            if (!obs) return;
-            const rect = obs.getBoundingClientRect();
+        // Physics
+        p.vy += gravity;
+        p.x += p.vx;
+        p.y += p.vy;
 
-            // Check intersection logic (simplified)
-            // Particle is a point (approximated)
+        // Collision Detection
+        if (coverRect) {
             // LANDING HEIGHT ADJUSTMENT: "About 1 cm higher" was -80.
-            // USER REQUEST: "abbassa la lean di 0.5 cm" -> Move DOWN.
-            // 0.5cm approx 20px. -80 + 20 = -60.
-            const virtualTop = rect.top - 60;
+            // USER REQUEST: "abbassa la lean di 0.5 cm" -> -60.
+            const virtualTop = coverRect.top - 60;
 
-            if (newTop > virtualTop && newTop < rect.bottom &&
-                newLeft > rect.left && newLeft < rect.right) {
+            if (p.y > virtualTop && p.y < coverRect.bottom &&
+                p.x > coverRect.left && p.x < coverRect.right) {
 
-                // Collision Hit!
-                // Bounce UP/SIDEWAYS
-                velocityY = -velocityY * 0.6; // Dampened bounce
-                velocityX = (Math.random() * 10 - 5); // Splash sideways
-
-                // Teleport slightly out of collision to prevent sticking
-                newTop = virtualTop - 5;
+                // Bounce
+                p.vy = -p.vy * 0.6;
+                p.vx = (Math.random() * 10 - 5);
+                p.y = virtualTop - 5;
             }
-        });
+        }
 
-        particle.style.top = newTop + 'px';
-        particle.style.left = newLeft + 'px';
+        // Render
+        p.element.style.transform = `translate(${p.x}px, ${p.y}px)`;
+        // Using transform is better for performance than top/left, but we set initial top/left.
+        // To strictly use transform, we should zero top/left or subtract.
+        // For simplicity with previous mixed logic, we can just update top/left:
+        p.element.style.top = p.y + 'px';
+        p.element.style.left = p.x + 'px';
+
 
         // Cleanup
-        if (newTop > window.innerHeight) {
-            clearInterval(loop);
-            particle.remove();
+        if (p.y > window.innerHeight) {
+            if (p.element.parentNode) p.element.parentNode.removeChild(p.element);
+            activeLeanParticles.splice(i, 1);
         }
-    }, 20); // 50fps Physics
+    }
+
+    if (activeLeanParticles.length > 0 || document.getElementById('lean-overlay')) {
+        leanAnimationFrame = requestAnimationFrame(updateLeanParticles);
+    }
 }
 
 // --- INIT APP (Deep Link) ---

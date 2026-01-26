@@ -416,12 +416,15 @@ function createParticle(container) {
     // Cup is relative to this container
 
     // Center of cover art (width 250 / 2 = 125)
-    // USER REQUEST: "Centra orizzontalmente" -> Exact center or tiny spread
-    let startX = 125 + (Math.random() * 10 - 5);
+    // USER REQUEST: "allinea la lean al cup"
+    // Cup is rotated 100deg to the LEFT. The mouth is roughly to the left of center.
+    // Cup width ~70px. Height ~100px.
+    // Anchor is top-center.
+    // Rotated 100deg: Mouth (top) moves Left and slightly Down.
+    // Estimate: Left ~50px, Down ~10px?
 
-    // Cup mouth is now at -80px relative to cover top (due to CSS animation change)
-    // USER REQUEST: "Alza il cup" -> CSS moved to -80px.
-    let startY = -80;
+    let startX = 125 - 45 + (Math.random() * 6 - 3); // Shift Left to match mouth
+    let startY = -70; // Slightly lower than -80 anchor
 
     particle.style.left = startX + 'px';
     particle.style.top = startY + 'px';

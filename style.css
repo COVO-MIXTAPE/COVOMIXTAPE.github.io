@@ -212,7 +212,8 @@ body.player-open::before {
     border: 3px solid var(--neon-green);
     box-shadow: 0 0 25px var(--neon-green);
     border-radius: 10px;
-    overflow: hidden;
+    overflow: visible;
+    /* Changed from hidden to visible for cup animation */
     background-color: #000;
     position: relative;
     z-index: 10;

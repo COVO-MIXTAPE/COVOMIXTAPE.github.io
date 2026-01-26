@@ -416,12 +416,11 @@ function createParticle(container) {
     // Cup is relative to this container
 
     // Center of cover art (width 250 / 2 = 125)
-    // USER REQUEST: "0.5 cm a sinistra" (approx 20px). Prev was -55. Now -75.
-    let startX = 125 - 75 + (Math.random() * 4 - 2);
+    // USER REQUEST: "sposta lean a destra 10px". Prev was -75. Now -65.
+    let startX = 125 - 65 + (Math.random() * 4 - 2);
 
-    // USER REQUEST: "partire da 1 cm sopra" (Higher -> More negative).
-    // Prev was -50. -50 - 40 = -90.
-    let startY = -90;
+    // USER REQUEST: "alza cup e lean 1 cm". Prev -90. Now -130.
+    let startY = -130;
 
     particle.style.left = startX + 'px';
     particle.style.top = startY + 'px';

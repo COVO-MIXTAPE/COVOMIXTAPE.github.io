@@ -109,7 +109,8 @@ body.player-open::before {
     text-shadow: 0 0 1px var(--neon-green), 0 0 5px var(--neon-green);
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
-    white-space: nowrap;
+    white-space: normal;
+    /* USER REQUEST: "fai andare a capo i titoli" */
     /* Prevent wrapping issues contributing to layout mess on mobile */
     overflow: visible;
     transition: transform 0.2s;
@@ -194,6 +195,8 @@ body.player-open::before {
     /* USER REQUEST: "diminuisci il glow" */
     text-shadow: 0 0 2px var(--neon-green), 0 0 6px var(--neon-green);
     text-rendering: optimizeLegibility;
+    white-space: normal;
+    word-wrap: break-word;
 }
 
 .artist-text {
@@ -202,9 +205,12 @@ body.player-open::before {
     color: #fff;
     font-family: sans-serif;
     text-shadow: 0 0 2px var(--neon-green);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    color: #fff;
+    font-family: sans-serif;
+    text-shadow: 0 0 2px var(--neon-green);
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
 }
 
 .cover-art {
@@ -428,7 +434,7 @@ body.player-open::before {
     }
 
     10% {
-        top: -180px;
+        top: -220px;
         /* Appear higher above cover */
         transform: translateX(-50%) rotate(0deg);
     }
@@ -441,7 +447,7 @@ body.player-open::before {
     80% {
         transform: translateX(-50%) rotate(100deg);
         /* Hold pour */
-        top: -180px;
+        top: -220px;
         /* Stay higher */
     }
 

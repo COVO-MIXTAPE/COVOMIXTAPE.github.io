@@ -20,18 +20,18 @@ const db = getDatabase(app);
 
 // --- TRACCE ---
 const tracks = [
-    { title: "INTRO (ISTRUZIONI ALL'USO)", artist: "Dreza, Trav, JayPee", src: "audio/1.INTRO PODCAST.mp3", id: "t01" },
-    { title: "WII PARTY", artist: "Dreza, Trav, JayPee", src: "audio/2.WII PARTY.mp3", id: "t02" },
-    { title: "PP", artist: "Dreza, Trav, JayPee", src: "audio/3.pp.mp3", id: "t03" },
-    { title: "RPB", artist: "Dreza, Trav, JayPee", src: "audio/4.RPB.mp3", id: "t04" },
-    { title: "DIANA POR FAVOR (SKIT)", artist: "Dreza, Trav, JayPee", src: "audio/5. diana porfavor skit.mp3", id: "t05" },
-    { title: "PO UP THAT LEAN RMX", artist: "Dreza, Trav, JayPee", src: "audio/5.PO UP THAT LEAN.mp3", id: "t06" },
-    { title: "DIANA POR FAVOR PT2 (SKIT)", artist: "Dreza, Trav, JayPee", src: "audio/7. diana por favor pt.2.mp3", id: "t07" },
-    { title: "SHIVA (SKIT)", artist: "Dreza, Trav, JayPee", src: "audio/8.shiva skit.mp3", id: "t08" },
-    { title: "BILLIE EILISH (LEAN NEL BIEBERON)", artist: "Dreza, Trav, JayPee", src: "audio/9.billie eilish (lean nel bieberon).mp3", id: "t09" },
-    { title: "U SAE (FEAT. LOTO, STEPHDATREND)", artist: "Dreza, Trav, JayPee feat. Loto, Stephdatrend", src: "audio/10.U SAE (acchiud).mp3", id: "t10" },
-    { title: "LA MADAMA (FEAT. LOTO)", artist: "Dreza, Trav, JayPee feat. Loto", src: "audio/11.LA MADAMA.mp3", id: "t11" },
-    { title: "MICHAEL JACKSON", artist: "Dreza, Trav, JayPee", src: "audio/12.michael jackson.mp3", id: "t12" }
+    { title: "INTRO (ISTRUZIONI ALL'USO)", artist: "Dreza, Trav, JayPee", src: "audio/1. INTRO PODCAST(ISTRUZIONI ALL'USO).mp3", id: "t01" },
+    { title: "WII PARTY", artist: "Dreza, Trav, JayPee", src: "audio/2. WII PARTY.mp3", id: "t02" },
+    { title: "PP", artist: "Dreza, Trav, JayPee", src: "audio/3. PP.mp3", id: "t03" },
+    { title: "RPB", artist: "Dreza, Trav, JayPee", src: "audio/4. RPB.mp3", id: "t04" },
+    { title: "PO UP THAT LEAN RMX", artist: "Dreza, Trav, JayPee", src: "audio/5. PO UP THAT LEAN RMX.mp3", id: "t05" },
+    { title: "SHIVA SKIT", artist: "Dreza, Trav, JayPee", src: "audio/6. SHIVA SKIT.mp3", id: "t06" },
+    { title: "BILLIE EILISH (LEAN NEL BIEBERON)", artist: "Dreza, Trav, JayPee", src: "audio/7. BILLIE EILISH(LEAN NEL BIEBERON).mp3", id: "t07" },
+    { title: "U SAE (FEAT. LOTO, STEPHDATREND)", artist: "Dreza, Trav, JayPee feat. Loto, Stephdatrend", src: "audio/8. U SAE.mp3", id: "t08" },
+    { title: "LA MADAMA (FEAT. LOTO)", artist: "Dreza, Trav, JayPee feat. Loto", src: "audio/9. LA MADAMA.mp3", id: "t09" },
+    { title: "BITCH MONEY TALK (BONUS)", artist: "Dreza, Trav, JayPee", src: "audio/10. BITCH MONEY TALK (BONUS).mp3", id: "t10" },
+    { title: "MILKA COOKIE (BONUS)", artist: "Dreza, Trav, JayPee", src: "audio/11. MILKA COOKIE (BONUS).mp3", id: "t11" },
+    { title: "TOO DOG (BONUS)", artist: "Dreza, Trav, JayPee", src: "audio/12. TOO DOG (BONUS).mp3", id: "t12" }
 ];
 
 // VARIABILI

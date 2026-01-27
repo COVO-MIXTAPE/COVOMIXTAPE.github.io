@@ -420,7 +420,8 @@ function createParticle(container) {
     let startX = 125 - 65 + (Math.random() * 4 - 2);
 
     // Fix visibility: start below cup body (-100 to 0).
-    let startY = -10;
+    // USER REQUEST: Raise start to cup level (approx -80 relative to cover).
+    let startY = -80;
 
     particle.style.left = startX + 'px';
     particle.style.top = startY + 'px';
@@ -467,7 +468,8 @@ function updateLeanParticles() {
         // User said "atterra troppo in basso".
         // Prev was 20. Before that -20.
         // Fix landing: Lower floor to bottom of cover art (250).
-        const floorLevel = 220;
+        // USER REQUEST: Land on the frame (glow box). Box is 250px.
+        const floorLevel = 240;
 
         // Check if hitting the floor from above
         if (p.y > floorLevel && p.y < floorLevel + 20 && p.vy > 0) {

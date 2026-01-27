@@ -171,7 +171,7 @@ function loadTrack(index) {
     // Modalità Fiat 600 Drift (PP)
     stopFiatAnimation(); // Clear logic
 
-    if (track.title === "PP") {
+    if (track.title.includes("PP")) {
         startFiatAnimation();
     }
 

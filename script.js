@@ -421,7 +421,8 @@ function createParticle(container) {
 
     // Fix visibility: start below cup body (-100 to 0).
     // USER REQUEST: Raise start to cup level (approx -80 relative to cover).
-    let startY = -80;
+    // USER REQUEST: Raise slightly more (fine tuning). Now -95.
+    let startY = -95;
 
     particle.style.left = startX + 'px';
     particle.style.top = startY + 'px';

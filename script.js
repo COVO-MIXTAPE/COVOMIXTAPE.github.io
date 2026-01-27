@@ -419,8 +419,8 @@ function createParticle(container) {
     // USER REQUEST: "sposta lean a destra 10px". Prev was -75. Now -65.
     let startX = 125 - 65 + (Math.random() * 4 - 2);
 
-    // USER REQUEST: "alza cup e lean 1 cm". Prev -90. Now -130. Back to -90. Now lowered by 40px to -50.
-    let startY = -50;
+    // Fix visibility: start below cup body (-100 to 0).
+    let startY = -10;
 
     particle.style.left = startX + 'px';
     particle.style.top = startY + 'px';
@@ -466,8 +466,8 @@ function updateLeanParticles() {
         // Floor level: -40 (relative to cover top Y=0).
         // User said "atterra troppo in basso".
         // Prev was 20. Before that -20.
-        // Let's go to -40 (Raising the floor = More negative).
-        const floorLevel = -40;
+        // Fix landing: Lower floor to bottom of cover art (250).
+        const floorLevel = 220;
 
         // Check if hitting the floor from above
         if (p.y > floorLevel && p.y < floorLevel + 20 && p.vy > 0) {

@@ -363,7 +363,7 @@ body.player-open::before {
 /* --- OPAQUE WHITE CUP (High Position) --- */
 .cup-container-top {
     position: absolute;
-    top: -100px;
+    top: -60px;
     /* Start higher */
     left: 50%;
     transform: translateX(-50%) rotate(0deg);
@@ -429,12 +429,12 @@ body.player-open::before {
     0%,
     100% {
         transform: translateX(-50%) rotate(0deg);
-        top: -150px;
+        top: -110px;
         /* Hide higher */
     }
 
     10% {
-        top: -220px;
+        top: -180px;
         /* Appear higher above cover */
         transform: translateX(-50%) rotate(0deg);
     }
@@ -447,12 +447,12 @@ body.player-open::before {
     80% {
         transform: translateX(-50%) rotate(100deg);
         /* Hold pour */
-        top: -220px;
+        top: -180px;
         /* Stay higher */
     }
 
     90% {
-        top: -150px;
+        top: -110px;
         /* Go away higher */
         transform: translateX(-50%) rotate(0deg);
     }

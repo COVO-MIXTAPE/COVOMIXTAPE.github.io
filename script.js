@@ -419,8 +419,8 @@ function createParticle(container) {
     // USER REQUEST: "sposta lean a destra 10px". Prev was -75. Now -65.
     let startX = 125 - 65 + (Math.random() * 4 - 2);
 
-    // USER REQUEST: "alza cup e lean 1 cm". Prev -90. Now -130.
-    let startY = -130;
+    // USER REQUEST: "alza cup e lean 1 cm". Prev -90. Now -130. Back to -90.
+    let startY = -90;
 
     particle.style.left = startX + 'px';
     particle.style.top = startY + 'px';
